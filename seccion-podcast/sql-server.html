@@ -3,12 +3,56 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Capítulo 2: SQL Server</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Capítulo 2: SQL Server | Podcast BDD Fácil</title>
+    <meta name="description" content="Resumen y apuntes del episodio 2 del podcast de BDD Fácil: qué es SQL Server, cómo funciona, sus modelos OLTP y OLAP y los objetos que organizan la información.">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Capítulo 2: SQL Server | Podcast BDD Fácil">
+    <meta property="og:description" content="Escuchá el episodio o leé los apuntes sobre SQL Server: motor relacional de Microsoft, modelos OLTP y OLAP y objetos de una base de datos.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bdd-facil.netlify.app/seccion-podcast/sql-server.html">
+    <meta property="og:site_name" content="BDD Fácil">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Capítulo 2: SQL Server | Podcast BDD Fácil">
+    <meta name="twitter:description" content="Resumen en audio y apuntes sobre SQL Server, sus modelos de almacenamiento y sus objetos principales.">
+
+    <link rel="canonical" href="https://bdd-facil.netlify.app/seccion-podcast/sql-server.html">
+    <link rel="icon" type="image/png" href="../imagenes/logo.png">
     <link rel="stylesheet" href="../css/stylepodcast.css">
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1323641111499660"
-         crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "PodcastEpisode",
+        "name": "Capítulo 2: SQL Server",
+        "description": "Episodio del podcast de BDD Fácil sobre qué es SQL Server, cómo funciona, sus modelos de almacenamiento OLTP y OLAP y los objetos que organizan la información.",
+        "inLanguage": "es",
+        "url": "https://bdd-facil.netlify.app/seccion-podcast/sql-server.html",
+        "publisher": {
+            "@type": "Organization",
+            "name": "BDD Fácil"
+        }
+    }
+    </script>
+
+    <!-- Consentimiento previo a AdSense -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+    </script>
+    <script defer src="/cookies/index.js"></script>
 </head>
 
 <body>
@@ -43,17 +87,68 @@
             🎙️ Podcast educativo de BDD Fácil
         </div>
 
+        <div class="podcast-meta">
+            🎓 Nivel: Inicial • 📚 Tema: SQL Server • 🎧 Episodio disponible en Spotify
+        </div>
+
+        <section aria-labelledby="resumen-sqlserver">
+            <h2 id="resumen-sqlserver" style="color:#f1f5f9;font-size:1.5rem;margin:28px 0 12px;">
+                Resumen del episodio
+            </h2>
+            <p style="line-height:1.8;margin-bottom:14px;">
+                En el segundo capítulo charlamos de SQL Server, un sistema gestor de bases de datos relacionales desarrollado por Microsoft. Su trabajo es almacenar, administrar y recuperar grandes volúmenes de datos de forma eficiente y segura. Funciona con una arquitectura cliente/servidor: varias personas acceden simultáneamente a la información a través de una red, algo habitual cuando una empresa gestiona datos críticos de su negocio.
+            </p>
+            <p style="line-height:1.8;margin-bottom:14px;">
+                La charla se apoya en dos escenarios para entender para qué sirve. Cuando hacés una compra online, registrás un cliente o actualizás el inventario, estás frente a una base de datos transaccional. Cuando un analista revisa informes, tendencias o métricas históricas para tomar decisiones, está trabajando con datos orientados al análisis. Son necesidades distintas dentro del mismo motor.
+            </p>
+        </section>
+
+        <section aria-labelledby="claves-sqlserver">
+            <h2 id="claves-sqlserver" style="color:#f1f5f9;font-size:1.5rem;margin:28px 0 12px;">
+                Puntos clave
+            </h2>
+            <ul style="line-height:1.8;margin:0 0 14px 22px;">
+                <li style="margin-bottom:8px;">OLTP procesa transacciones pequeñas y rápidas, con muchos usuarios modificando datos a la vez y foco en la integridad.</li>
+                <li style="margin-bottom:8px;">OLAP responde consultas complejas sobre grandes volúmenes históricos, sobre todo lecturas, para análisis multidimensional.</li>
+                <li style="margin-bottom:8px;">Una tabla guarda datos en filas y columnas; una vista es una tabla virtual que simplifica consultas o limita el acceso a datos sensibles.</li>
+                <li style="margin-bottom:8px;">Los procedimientos almacenados y las funciones centralizan la lógica; los disparadores reaccionan automáticamente a inserciones, actualizaciones o borrados.</li>
+                <li style="margin-bottom:8px;">Índices, restricciones, reglas y valores predeterminados cuidan el rendimiento y la integridad de la información.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="ejemplos-sqlserver">
+            <h2 id="ejemplos-sqlserver" style="color:#f1f5f9;font-size:1.5rem;margin:28px 0 12px;">
+                Ejemplo de objeto
+            </h2>
+            <pre style="background:#020617;border:1px solid rgba(139,92,246,.25);border-radius:12px;padding:16px;overflow-x:auto;margin-bottom:14px;"><code>CREATE TABLE Productos (
+    id INT PRIMARY KEY,
+    nombre VARCHAR(100),
+    precio DECIMAL(10,2)
+);</code></pre>
+            <p style="line-height:1.8;margin-bottom:14px;">
+                Este objeto simple muestra cómo se declara una tabla: una clave primaria para identificar cada producto, un nombre de texto y un precio con dos decimales. A partir de ahí podés agregar restricciones, crear un índice sobre <code>nombre</code> o guardar la consulta en un procedimiento almacenado para reutilizarla. En un proyecto real, esa tabla podría alimentar una vista que muestre solo nombre y precio al área de ventas, mientras el índice acelera las búsquedas y una restricción evita precios inválidos.
+            </p>
+        </section>
+
+        <section aria-labelledby="seguir-sqlserver">
+            <h2 id="seguir-sqlserver" style="color:#f1f5f9;font-size:1.5rem;margin:28px 0 12px;">
+                Después del episodio
+            </h2>
+            <p style="line-height:1.8;margin-bottom:14px;">
+                Estos apuntes resumen el audio; la <a href="../articulos/base-de-datos-relacionales/sql-server.html" style="color:#06b6d4;font-weight:600;">guía completa de SQL Server</a> explica cada objeto con detalle. Si querés seguir por el lenguaje con el que se programa este motor, pasá por <a href="../articulos/base-de-datos-relacionales/que-es-tsql.html" style="color:#06b6d4;font-weight:600;">¿Qué es T-SQL?</a>; para practicar sentencias de definición, mirá <a href="../articulos/base-de-datos-relacionales/sentencias-ddl-tipos-datos.html" style="color:#06b6d4;font-weight:600;">DDL y tipos de datos</a> y los <a href="../articulos/base-de-datos-relacionales/ejercicios/ejercicios-fundamentos.html" style="color:#06b6d4;font-weight:600;">ejercicios de fundamentos</a> o los <a href="../articulos/base-de-datos-relacionales/ejercicios/ejercicios-consultas.html" style="color:#06b6d4;font-weight:600;">ejercicios de consultas</a>.
+            </p>
+        </section>
+
         <div class="podcast-actions">
             <a href="../articulos/base-de-datos-relacionales/sql-server.html"
                class="podcast-btn">
-                📚 Ver artículo relacionado
+                📚 Ver artículo completo: SQL Server
             </a>
         </div>
 
     </div>
 
 </div>
-
 
 </body>
 

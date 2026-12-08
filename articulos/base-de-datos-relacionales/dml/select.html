@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO Básico -->
-    <title>SELECT: Consultar Datos en SQL | BDD Facil</title>
+    <title>SELECT: Consultar Datos en SQL | BDD Fácil</title>
     <meta name="description" content="Aprende a usar el comando SELECT en SQL para consultar y recuperar datos de una base de datos. Sintaxis, cláusulas y ejemplos.">
     <meta name="keywords" content="SELECT, SQL, consultar datos, DML, consulta SQL, WHERE, ORDER BY, GROUP BY">
-    <meta name="author" content="BDD Facil">
+    <meta name="author" content="BDD Fácil">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph -->
@@ -16,7 +16,7 @@
     <meta property="og:description" content="Aprende a usar el comando SELECT en SQL para consultar y recuperar datos de una base de datos.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://bdd-facil.netlify.app/articulos/base-de-datos-relacionales/dml/select.html">
-    <meta property="og:site_name" content="BDD Facil">
+    <meta property="og:site_name" content="BDD Fácil">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary">
@@ -25,7 +25,7 @@
 
     <!-- Article Meta -->
     <meta property="article:published_time" content="2026-07-28">
-    <meta property="article:author" content="BDD Facil">
+    <meta property="article:author" content="BDD Fácil">
     <meta property="article:section" content="DML">
 
     <!-- Canonical URL -->
@@ -46,11 +46,11 @@
         "description": "Aprende a usar el comando SELECT en SQL para consultar y recuperar datos de una base de datos. Sintaxis, cláusulas y ejemplos.",
         "author": {
             "@type": "Organization",
-            "name": "BDD Facil"
+            "name": "BDD Fácil"
         },
         "publisher": {
             "@type": "Organization",
-            "name": "BDD Facil"
+            "name": "BDD Fácil"
         },
         "datePublished": "2026-07-28",
         "inLanguage": "es",
@@ -60,9 +60,19 @@
         }
     }
     </script>
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1323641111499660"
-         crossorigin="anonymous"></script>
+    <!-- Consentimiento previo a AdSense -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+    </script>
+    <script defer src="/cookies/index.js"></script>
 </head>
 <body>
 
@@ -74,7 +84,7 @@
         <ol style="list-style: none; display: flex; gap: 0.5rem; padding: 0;">
             <li><a href="../../../index.html" style="color: #06b6d4; text-decoration: none;">Inicio</a></li>
             <li><span style="color: #64748b;">/</span></li>
-            <li><a href="../../sentencias-ddl-tipos-datos.html" style="color: #06b6d4; text-decoration: none;">DML</a></li>
+            <li><a href="../sentencias-ddl-tipos-datos.html" style="color: #06b6d4; text-decoration: none;">DDL</a></li>
             <li><span style="color: #64748b;">/</span></li>
             <li aria-current="page" style="color: #94a3b8;">SELECT</li>
         </ol>
@@ -109,48 +119,287 @@
             </section>
 
             <h2 id="introduccion">Introducción</h2>
-            <!-- Contenido pendiente -->
+            <p><code>SELECT</code> es la sentencia que usás para consultar datos. Con ella podés pedir todas las columnas de una tabla, elegir solo algunas, filtrar filas, ordenar resultados y calcular resúmenes. Es la consulta más frecuente cuando trabajás con SQL.</p>
+
+            <p>Cuando cargaste datos con <a href="insert.html" style="color: #06b6d4; text-decoration: none;">INSERT</a>, <code>SELECT</code> es la forma de verificar qué quedó guardado. A diferencia de <code>INSERT</code>, <code>UPDATE</code> o <code>DELETE</code>, una consulta <code>SELECT</code> lee información: no modifica las filas de la tabla.</p>
+
+            <p>En este artículo vas a trabajar con el dataset de la universidad usado en los ejercicios del sitio: <code>dbo.Carreras</code>, <code>dbo.Alumnos</code> y <code>dbo.Materias</code>. El objetivo es que puedas armar consultas claras paso a paso, sin pasar directo a temas avanzados.</p>
 
             <h2 id="que-aprenderas">¿Qué aprenderás?</h2>
-            <!-- Contenido pendiente -->
+            <p>Al terminar este artículo vas a poder:</p>
+
+            <ul>
+                <li>Entender la estructura básica de una consulta <code>SELECT</code>.</li>
+                <li>Elegir columnas concretas en lugar de traer toda la tabla.</li>
+                <li>Filtrar filas con <code>WHERE</code>, <code>AND</code>, <code>OR</code> y <code>IS NULL</code>.</li>
+                <li>Ordenar resultados con <code>ORDER BY</code>.</li>
+                <li>Limitar la cantidad de filas con <code>TOP</code> en SQL Server.</li>
+                <li>Usar alias con <code>AS</code> para hacer más legible el resultado.</li>
+                <li>Relacionar dos tablas con <code>INNER JOIN</code>.</li>
+                <li>Agrupar filas con <code>GROUP BY</code> y contar con <code>COUNT(*)</code>.</li>
+                <li>Evitar errores frecuentes de sintaxis y de lógica.</li>
+            </ul>
 
             <h2 id="sintaxis">Sintaxis</h2>
-            <!-- Contenido pendiente -->
+            <p>La forma completa, con las cláusulas más usadas, es:</p>
+
+            <pre><code>SELECT columnas
+FROM esquema.tabla
+WHERE condicion
+GROUP BY columnas
+HAVING condicion_de_grupos
+ORDER BY columna ASC;</code></pre>
+
+            <p>La consulta mínima sería:</p>
+
+            <pre><code>SELECT nombre, edad
+FROM dbo.Alumnos;</code></pre>
+
+            <p>Para traer todas las columnas podés usar <code>*</code>, aunque no sea la mejor opción para un sistema real:</p>
+
+            <pre><code>SELECT *
+FROM dbo.Alumnos;</code></pre>
+
+            <p>En SQL Server se usa <code>TOP</code> para limitar filas. En PostgreSQL se usa otra cláusula, pero acá mantenemos sintaxis T-SQL:</p>
+
+            <pre><code>SELECT TOP (5) nombre, edad
+FROM dbo.Alumnos
+ORDER BY edad DESC;</code></pre>
 
             <h2 id="explicacion">Explicación</h2>
-            <!-- Contenido pendiente -->
+            <p>Una consulta no se lee necesariamente en el orden en que está escrita. SQL Server interpreta primero de dónde vienen los datos, después filtra, agrupa y por último entrega el resultado ordenado.</p>
+
+            <pre><code>FROM
+WHERE
+GROUP BY
+HAVING
+SELECT
+ORDER BY</code></pre>
+
+            <h3>SELECT: qué columnas querés</h3>
+            <p>Después de <code>SELECT</code> escribís las columnas separadas por comas. Podés renombrarlas con <code>AS</code>:</p>
+
+            <pre><code>SELECT nombre AS Alumno, edad AS Edad
+FROM dbo.Alumnos;</code></pre>
+
+            <p>El alias no cambia el nombre real de la columna en la tabla; solo cambia el encabezado del resultado.</p>
+
+            <h3>FROM: de dónde vienen los datos</h3>
+            <p><code>FROM dbo.Alumnos</code> indica la tabla de origen. El prefijo <code>dbo.</code> hace referencia al esquema habitual de SQL Server y evita ambigüedades.</p>
+
+            <h3>WHERE: qué filas querés</h3>
+            <p><code>WHERE</code> aplica una condición a cada fila. Podés combinar criterios:</p>
+
+            <pre><code>SELECT nombre, edad
+FROM dbo.Alumnos
+WHERE id_carrera = 1 AND edad &gt;= 21;</code></pre>
+
+            <p>Cuando un valor puede ser desconocido, no se compara con <code>= NULL</code>. Se usa <code>IS NULL</code>:</p>
+
+            <pre><code>SELECT nombre, edad
+FROM dbo.Alumnos
+WHERE id_carrera IS NULL;</code></pre>
+
+            <h3>ORDER BY: en qué orden se muestra</h3>
+            <p><code>ASC</code> ordena de menor a mayor y <code>DESC</code> de mayor a menor. Si no indicás nada, SQL Server usa <code>ASC</code> por defecto.</p>
+
+            <h3>JOIN: combinar tablas</h3>
+            <p><code>INNER JOIN</code> une filas cuando existe una columna en común. En el dataset, <code>dbo.Alumnos.id_carrera</code> referencia a <code>dbo.Carreras.id_carrera</code>.</p>
+
+            <pre><code>SELECT A.nombre, C.nombre_carrera
+FROM dbo.Alumnos AS A
+INNER JOIN dbo.Carreras AS C
+    ON A.id_carrera = C.id_carrera;</code></pre>
+
+            <h3>GROUP BY y COUNT</h3>
+            <p><code>GROUP BY</code> arma grupos y <code>COUNT(*)</code> cuenta filas por grupo:</p>
+
+            <pre><code>SELECT id_carrera, COUNT(*) AS Cantidad
+FROM dbo.Alumnos
+GROUP BY id_carrera;</code></pre>
+
+            <p>Para filtrar grupos, se usa <code>HAVING</code>, no <code>WHERE</code>. Más adelante podés profundizar con <a href="subconsultas-from.html" style="color: #06b6d4; text-decoration: none;">Subconsultas en FROM</a>.</p>
 
             <h2 id="ejemplo-practico">Ejemplo práctico</h2>
-            <!-- Contenido pendiente -->
+            <p>Vamos a crear una versión reducida del dataset, cargar algunas filas y consultarlas con filtro y unión de tablas.</p>
+
+            <h3>Paso 1: crear y cargar Carreras</h3>
+            <pre><code>CREATE TABLE dbo.CarrerasSelectDemo (
+    id_carrera INT PRIMARY KEY,
+    nombre_carrera VARCHAR(100) NOT NULL
+);
+GO
+
+INSERT INTO dbo.CarrerasSelectDemo (id_carrera, nombre_carrera)
+VALUES
+    (1, 'Ingeniería en Sistemas'),
+    (2, 'Sistemas de Información'),
+    (3, 'Administración de Empresas');
+GO</code></pre>
+
+            <h3>Paso 2: crear y cargar Alumnos</h3>
+            <pre><code>CREATE TABLE dbo.AlumnosSelectDemo (
+    id_alumno INT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    id_carrera INT NULL,
+    edad INT NOT NULL
+);
+GO
+
+INSERT INTO dbo.AlumnosSelectDemo (id_alumno, nombre, id_carrera, edad)
+VALUES
+    (1, 'Ana López', 1, 21),
+    (4, 'Diego Torres', 1, 22),
+    (5, 'Elena Gómez', 2, 24),
+    (9, 'Marcos Silva', 3, 28),
+    (13, 'Tomás Herrera', NULL, 20);
+GO</code></pre>
+
+            <h3>Paso 3: consultar con filtro y JOIN</h3>
+            <p>Queremos el nombre del alumno, el nombre de su carrera y la edad, solo de quienes tienen 21 años o más, ordenados por edad descendente:</p>
+
+            <pre><code>SELECT A.nombre, C.nombre_carrera, A.edad
+FROM dbo.AlumnosSelectDemo AS A
+INNER JOIN dbo.CarrerasSelectDemo AS C
+    ON A.id_carrera = C.id_carrera
+WHERE A.edad &gt;= 21
+ORDER BY A.edad DESC;</code></pre>
+
+            <p>Resultado esperado:</p>
+            <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                <thead>
+                <tr style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: white;">
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">nombre</th>
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">nombre_carrera</th>
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">edad</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr style="background: rgba(139, 92, 246, 0.05);">
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Marcos Silva</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Administración de Empresas</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">28</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Elena Gómez</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Sistemas de Información</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">24</td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.05);">
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Diego Torres</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Ingeniería en Sistemas</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">22</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Ana López</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Ingeniería en Sistemas</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">21</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <p><code>Tomás Herrera</code> no aparece por dos razones: tiene 20 años y su <code>id_carrera</code> es <code>NULL</code>, por lo que <code>INNER JOIN</code> no lo une con ninguna carrera.</p>
+
+            <h3>Paso 4: contar alumnos por carrera</h3>
+            <pre><code>SELECT C.nombre_carrera, COUNT(*) AS Cantidad
+FROM dbo.AlumnosSelectDemo AS A
+INNER JOIN dbo.CarrerasSelectDemo AS C
+    ON A.id_carrera = C.id_carrera
+GROUP BY C.nombre_carrera
+ORDER BY Cantidad DESC;</code></pre>
+
+            <p>La idea de usar el resultado como tabla aparece en <a href="subconsultas-from.html" style="color: #06b6d4; text-decoration: none;">Subconsultas en FROM</a>.</p>
 
             <h2 id="caso-real">Caso real</h2>
-            <!-- Contenido pendiente -->
+            <p>En la secretaría de una universidad necesitan una lista de alumnos para armar un listado de inscripción. No les sirve “toda la tabla”: quieren nombre, carrera y edad, ordenados por carrera y con los alumnos más grandes primero.</p>
+
+            <p>Una consulta como la del ejemplo permite generar ese listado directamente desde la base, sin exportar todo a una planilla y filtrar a mano. Si además se usa <code>TOP (10)</code>, el informe queda acotado a los primeros resultados. Cuando la secretaría necesita ver quiénes no tienen carrera asignada, cambia el <code>INNER JOIN</code> por un <code>LEFT JOIN</code> y filtra con <code>IS NULL</code>.</p>
 
             <h2 id="buenas-practicas">Buenas prácticas</h2>
-            <!-- Contenido pendiente -->
+            <ul>
+                <li><strong>Pedí solo las columnas que necesitás:</strong> evitá <code>SELECT *</code> en aplicaciones grandes.</li>
+                <li><strong>Usá alias cortos y claros:</strong> <code>A</code> para <code>Alumnos</code> y <code>C</code> para <code>Carreras</code> ayuda a leer la consulta.</li>
+                <li><strong>Calificá las columnas cuando haya join:</strong> escribí <code>A.nombre</code> y <code>C.nombre_carrera</code>.</li>
+                <li><strong>Ordená de forma explícita:</strong> agregá <code>ORDER BY</code> cuando el orden importe.</li>
+                <li><strong>Usá <code>TOP</code> en SQL Server:</strong> no escribas cláusulas de otros motores.</li>
+                <li><strong>Probá primero el filtro:</strong> cambiar <code>WHERE</code> por otro valor permite verificar la condición.</li>
+                <li><strong>Diferenciá <code>WHERE</code> de <code>HAVING</code>:</strong> el primero filtra filas, el segundo filtra grupos.</li>
+            </ul>
 
             <h2 id="errores-comunes">Errores comunes</h2>
-            <!-- Contenido pendiente -->
+            <ul>
+                <li><strong>Error:</strong> escribir <code>WHERE id_carrera = NULL</code>. <strong>Solución:</strong> usar <code>WHERE id_carrera IS NULL</code>.</li>
+                <li><strong>Error:</strong> poner <code>ORDER BY</code> antes de <code>WHERE</code>. <strong>Solución:</strong> respetar el orden lógico de las cláusulas.</li>
+                <li><strong>Error:</strong> usar un alias definido en <code>SELECT</code> dentro de <code>WHERE</code>. <strong>Solución:</strong> repetir la expresión o usar una subconsulta.</li>
+                <li><strong>Error:</strong> esperar que <code>INNER JOIN</code> muestre filas sin carrera. <strong>Solución:</strong> usar <code>LEFT JOIN</code> para conservarlas.</li>
+                <li><strong>Error:</strong> aplicar <code>WHERE</code> a un agregado como <code>COUNT(*)</code>. <strong>Solución:</strong> usar <code>HAVING</code>.</li>
+                <li><strong>Error:</strong> usar <code>LIMIT</code> en SQL Server. <strong>Solución:</strong> escribir <code>SELECT TOP (n)</code>.</li>
+                <li><strong>Error:</strong> traer toda la tabla con <code>*</code>. <strong>Solución:</strong> enumerar las columnas que realmente se van a usar.</li>
+            </ul>
 
             <h2 id="ejercicios">Ejercicios propuestos</h2>
-            <!-- Contenido pendiente -->
+
+            <h3>Ejercicio 1 — Filtrar y ordenar</h3>
+            <p>Usando <code>dbo.AlumnosSelectDemo</code>, listá nombre y edad de los alumnos de la carrera 1, ordenados de mayor a menor edad.</p>
+
+            <details style="margin-bottom: 1rem;">
+                <summary style="cursor: pointer; font-weight: 600;">Solución del ejercicio 1</summary>
+                <pre><code>SELECT nombre, edad
+FROM dbo.AlumnosSelectDemo
+WHERE id_carrera = 1
+ORDER BY edad DESC;</code></pre>
+            </details>
+
+            <h3>Ejercicio 2 — Alumnos sin carrera</h3>
+            <p>Mostrá el nombre y la edad de quienes no tienen carrera asignada.</p>
+
+            <details style="margin-bottom: 1rem;">
+                <summary style="cursor: pointer; font-weight: 600;">Solución del ejercicio 2</summary>
+                <pre><code>SELECT nombre, edad
+FROM dbo.AlumnosSelectDemo
+WHERE id_carrera IS NULL;</code></pre>
+            </details>
+
+            <h3>Ejercicio 3 — Resumen por carrera</h3>
+            <p>Contá cuántos alumnos hay por carrera y mostrá solo los grupos con dos o más alumnos.</p>
+
+            <details style="margin-bottom: 1rem;">
+                <summary style="cursor: pointer; font-weight: 600;">Solución del ejercicio 3</summary>
+                <pre><code>SELECT id_carrera, COUNT(*) AS Cantidad
+FROM dbo.AlumnosSelectDemo
+GROUP BY id_carrera
+HAVING COUNT(*) &gt;= 2;</code></pre>
+            </details>
+
+            <p>Para practicar con el dataset completo, andá a los <a href="../ejercicios/ejercicios-consultas.html" style="color: #06b6d4; text-decoration: none;">ejercicios de consultas SQL</a>.</p>
 
             <h2 id="podcast">Podcast relacionado</h2>
-            <!-- Contenido pendiente -->
+            <p>Todavía no existe un episodio específico de <code>SELECT</code>. El podcast general de SQL explica para qué sirve este lenguaje y cómo se forman las consultas; es un buen complemento para este artículo.</p>
+
+            <p><a href="../../../seccion-podcast/que-es-sql.html" style="color: #06b6d4; text-decoration: none;">→ Escuchar el podcast de SQL</a></p>
+
+            <p>Si querés repasar la base teórica, leé <a href="../que-es-sql.html" style="color: #06b6d4; text-decoration: none;">¿Qué es SQL?</a>; para dar el siguiente paso técnico, seguí con <a href="subconsultas-from.html" style="color: #06b6d4; text-decoration: none;">Subconsultas en FROM</a>.</p>
 
             <h2 id="resumen">Resumen</h2>
-            <!-- Contenido pendiente -->
+            <ul>
+                <li><code>SELECT</code> consulta datos sin modificar las filas.</li>
+                <li><code>FROM</code> indica la tabla; <code>WHERE</code> filtra; <code>ORDER BY</code> ordena.</li>
+                <li><code>TOP (n)</code> limita resultados en SQL Server.</li>
+                <li><code>INNER JOIN</code> combina tablas usando una columna en común.</li>
+                <li><code>GROUP BY</code> y <code>COUNT(*)</code> permiten resumir información.</li>
+                <li><code>IS NULL</code> es la forma correcta de buscar valores desconocidos.</li>
+            </ul>
 
             <h2 id="articulo-siguiente">Artículo siguiente</h2>
-            <!-- Contenido pendiente -->
+            <p>Ya sabés consultar tablas. En el siguiente artículo vas a usar el resultado de una consulta como si fuera una tabla: <a href="subconsultas-from.html" style="color: #06b6d4; text-decoration: none;">Subconsultas en FROM</a>.</p>
 
             <!-- Navegación entre artículos -->
             <div style="display: flex; justify-content: space-between; margin-top: 3rem;">
                 <a href="insert.html" id="link-anterior" style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: white; padding: 1rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 600; display: inline-block; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);">
                     ← Anterior: INSERT
                 </a>
-                <a href="update.html" id="link-siguiente" style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: white; padding: 1rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 600; display: inline-block; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);">
-                    Siguiente: UPDATE →
+                <a href="subconsultas-from.html" id="link-siguiente" style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: white; padding: 1rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 600; display: inline-block; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);">
+                    Siguiente: Subconsultas en FROM →
                 </a>
             </div>
         </div>

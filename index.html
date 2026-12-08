@@ -49,7 +49,6 @@
     <link rel="stylesheet" href="css/StyleIndex.css">
 
     <!-- JS -->
-    <script src="cookies/index.js" defer></script>
 
     <script type="application/ld+json">
         {
@@ -65,9 +64,19 @@
             }
         }
     </script>
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1323641111499660"
-         crossorigin="anonymous"></script>
+    <!-- Consentimiento previo a AdSense -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+    </script>
+    <script defer src="/cookies/index.js"></script>
 </head>
 
 <body>
@@ -77,7 +86,7 @@
 
 
     <h1 class="hero-title">
-        Base<span class="highlight">De</span>Datos<span class="highlight-cyan">Facil</span>
+        <span class="highlight">BDD</span><span class="highlight-cyan"> Fácil</span>
     </h1>
 
     <p class="hero-subtitle">
@@ -129,6 +138,7 @@
         <ul>
             <li><a href="articulos/base-de-datos-relacionales/dml/insert.html"><span class="nav-icon">➕</span><span class="nav-label"> INSERT</span></a></li>
             <li><a href="articulos/base-de-datos-relacionales/dml/select.html"><span class="nav-icon">🔍</span><span class="nav-label"> SELECT</span></a></li>
+            <li><a href="articulos/base-de-datos-relacionales/dml/subconsultas-from.html"><span class="nav-icon">📄</span><span class="nav-label"> Subconsultas en FROM</span></a></li>
             <li><a href="articulos/base-de-datos-relacionales/dml/update.html"><span class="nav-icon">🔄</span><span class="nav-label"> UPDATE</span></a></li>
             <li><a href="articulos/base-de-datos-relacionales/dml/delete.html"><span class="nav-icon">❌</span><span class="nav-label"> DELETE</span></a></li>
         </ul>
@@ -181,7 +191,7 @@
         <h3 class="sidebar-section"><span class="nav-icon">📝</span><span class="nav-label"> Ejercicios</span></h3>
         <ul>
             <li><a href="articulos/base-de-datos-relacionales/ejercicios/ejercicios-fundamentos.html"><span class="nav-icon">📝</span><span class="nav-label"> Nivel 1 - Fundamentos</span></a></li>
-            <li><a href="#" class="locked-level" id="nivel2-link-home"><span class="nav-icon">🔒</span><span class="nav-label"> Nivel 2 - Consultas SQL</span></a></li>
+            <li><a href="articulos/base-de-datos-relacionales/ejercicios/ejercicios-consultas.html" id="nivel2-link-home"><span class="nav-icon">📝</span><span class="nav-label"> Nivel 2 - Consultas SQL</span></a></li>
         </ul>
 
     </div>
@@ -217,7 +227,7 @@
         </div>
         <div class="progress-info-home">
             <span id="progressText">0%</span>
-            <span id="progressDetail">0 de 30 ejercicios completados</span>
+            <span id="progressDetail">0 de 20 ejercicios completados</span>
         </div>
     </section>
 
@@ -424,16 +434,13 @@ margin: 4rem 0;
                 </span>
             </a>
 
-            <a href="#" id="nivel2-card" class="locked-level-card" style="
+            <a href="articulos/base-de-datos-relacionales/ejercicios/ejercicios-consultas.html" id="nivel2-card" style="
                 display:block;
                 background:rgba(255,255,255,.02);
                 border:1px dashed rgba(255,255,255,.08);
                 border-radius:16px;
                 padding:1.8rem;
                 text-decoration:none;
-                opacity:.5;
-                pointer-events:none;
-                cursor:not-allowed;
             ">
                 <span style="
                     display:inline-block;
@@ -448,15 +455,15 @@ margin: 4rem 0;
                     background:rgba(255,0,170,.08);
                     color:#ff00aa;
                     border:1px solid rgba(255,0,170,.15);
-                ">🔒 Nivel 2</span>
-                <h3 style="font-family:'Orbitron',monospace;color:#8888aa;font-size:1.1rem;margin-bottom:.6rem;">
+                ">Nivel 2</span>
+                <h3 style="font-family:'Orbitron',monospace;color:#fff;font-size:1.1rem;margin-bottom:.6rem;">
                     Consultas SQL
                 </h3>
                 <p style="color:#8888aa;font-size:.9rem;line-height:1.6;">
                     JOIN, GROUP BY, HAVING, subconsultas, LIKE, BETWEEN y más.
                 </p>
-                <span style="color:#8888aa;font-weight:600;font-size:.88rem;">
-                    Completá el Nivel 1 para desbloquear →
+                <span style="color:#00f0ff;font-weight:600;font-size:.88rem;">
+                    10 ejercicios →
                 </span>
             </a>
 
@@ -516,9 +523,8 @@ margin: 4rem 0;
 
 <script>
 (function() {
-    var TOTAL_POR_NIVEL = 10;
-    var TOTAL_NIVELES = 3;
-    var TOTAL_EJERCICIOS = TOTAL_POR_NIVEL * TOTAL_NIVELES;
+    var TOTAL_NIVELES = 2;
+    var TOTAL_EJERCICIOS = 20;
 
     function initSidebar() {
         var sidebar = document.getElementById('sidebar');
@@ -596,28 +602,6 @@ margin: 4rem 0;
         return completados;
     }
 
-    function verificarDesbloqueoNivel2() {
-        var nivel1 = localStorage.getItem("nivel1_completado");
-        var nivel2Link = document.getElementById("nivel2-link-home");
-        var nivel2Card = document.getElementById("nivel2-card");
-        if (nivel1 === "true") {
-            if (nivel2Link) {
-                nivel2Link.innerHTML = "Nivel 2 - Consultas SQL";
-                nivel2Link.href = "articulos/base-de-datos-relacionales/ejercicios/ejercicios-consultas.html";
-                nivel2Link.classList.remove("locked-level");
-            }
-            if (nivel2Card) {
-                nivel2Card.href = "articulos/base-de-datos-relacionales/ejercicios/ejercicios-consultas.html";
-                nivel2Card.style.opacity = "1";
-                nivel2Card.style.pointerEvents = "auto";
-                nivel2Card.style.cursor = "pointer";
-                nivel2Card.classList.remove("locked-level-card");
-                nivel2Card.innerHTML = nivel2Card.innerHTML.replace("🔒 Nivel 2", "Nivel 2");
-                nivel2Card.innerHTML = nivel2Card.innerHTML.replace("Completá el Nivel 1 para desbloquear →", "10 ejercicios →");
-            }
-        }
-    }
-
     function mostrarProgreso() {
         var completados = contarCompletados();
         if (completados > 0) {
@@ -634,7 +618,6 @@ margin: 4rem 0;
     }
 
     initSidebar();
-    verificarDesbloqueoNivel2();
     mostrarProgreso();
 })();
 </script>

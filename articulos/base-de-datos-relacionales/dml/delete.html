@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO Básico -->
-    <title>DELETE: Eliminar Datos en SQL | BDD Facil</title>
+    <title>DELETE: Eliminar Datos en SQL | BDD Fácil</title>
     <meta name="description" content="Aprende a usar el comando DELETE en SQL para eliminar registros de una tabla. Sintaxis, cláusula WHERE, diferencias con TRUNCATE y DROP.">
     <meta name="keywords" content="DELETE, SQL, eliminar datos, DML, borrar registros, WHERE, diferencia DELETE TRUNCATE">
-    <meta name="author" content="BDD Facil">
+    <meta name="author" content="BDD Fácil">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph -->
@@ -16,7 +16,7 @@
     <meta property="og:description" content="Aprende a usar el comando DELETE en SQL para eliminar registros de una tabla.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://bdd-facil.netlify.app/articulos/base-de-datos-relacionales/dml/delete.html">
-    <meta property="og:site_name" content="BDD Facil">
+    <meta property="og:site_name" content="BDD Fácil">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary">
@@ -25,7 +25,7 @@
 
     <!-- Article Meta -->
     <meta property="article:published_time" content="2026-07-28">
-    <meta property="article:author" content="BDD Facil">
+    <meta property="article:author" content="BDD Fácil">
     <meta property="article:section" content="DML">
 
     <!-- Canonical URL -->
@@ -46,11 +46,11 @@
         "description": "Aprende a usar el comando DELETE en SQL para eliminar registros de una tabla. Sintaxis, cláusula WHERE, diferencias con TRUNCATE y DROP.",
         "author": {
             "@type": "Organization",
-            "name": "BDD Facil"
+            "name": "BDD Fácil"
         },
         "publisher": {
             "@type": "Organization",
-            "name": "BDD Facil"
+            "name": "BDD Fácil"
         },
         "datePublished": "2026-07-28",
         "inLanguage": "es",
@@ -60,9 +60,19 @@
         }
     }
     </script>
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1323641111499660"
-         crossorigin="anonymous"></script>
+    <!-- Consentimiento previo a AdSense -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+    </script>
+    <script defer src="/cookies/index.js"></script>
 </head>
 <body>
 
@@ -74,7 +84,7 @@
         <ol style="list-style: none; display: flex; gap: 0.5rem; padding: 0;">
             <li><a href="../../../index.html" style="color: #06b6d4; text-decoration: none;">Inicio</a></li>
             <li><span style="color: #64748b;">/</span></li>
-            <li><a href="../../sentencias-ddl-tipos-datos.html" style="color: #06b6d4; text-decoration: none;">DML</a></li>
+            <li><a href="../sentencias-ddl-tipos-datos.html" style="color: #06b6d4; text-decoration: none;">DDL</a></li>
             <li><span style="color: #64748b;">/</span></li>
             <li aria-current="page" style="color: #94a3b8;">DELETE</li>
         </ol>
@@ -109,40 +119,282 @@
             </section>
 
             <h2 id="introduccion">Introducción</h2>
-            <!-- Contenido pendiente -->
+            <p><code>DELETE</code> elimina filas de una tabla existente. Se usa cuando un registro dejó de ser válido: una inscripción cancelada, una materia dada de baja o una fila cargada por error. La tabla sigue existiendo con sus columnas, restricciones e índices; solamente desaparecen las filas que cumplen la condición.</p>
+
+            <p>Acá está la clave del comando: <code>WHERE</code>. Si escribís una condición precisa, se borran solo las filas elegidas. Si no la escribís, se borran todas, aunque la estructura permanezca. Para vaciar una tabla completa de forma eficiente existe <a href="../ddl/truncate-table.html" style="color: #06b6d4; text-decoration: none;">TRUNCATE TABLE</a>; para eliminar la tabla como objeto está <a href="../ddl/drop-table.html" style="color: #06b6d4; text-decoration: none;">DROP TABLE</a>.</p>
+
+            <p><code>DELETE</code> pertenece a DML porque manipula datos. Es complemento de <a href="update.html" style="color: #06b6d4; text-decoration: none;">UPDATE</a>: aquel cambia valores, este quita filas completas.</p>
 
             <h2 id="que-aprenderas">¿Qué aprenderás?</h2>
-            <!-- Contenido pendiente -->
+            <p>En este artículo vas a aprender:</p>
+
+            <ul>
+                <li>Qué hace <code>DELETE FROM</code> y cuándo conviene usarlo.</li>
+                <li>A limitar las filas eliminadas con <code>WHERE</code>.</li>
+                <li>A borrar todas las filas sin borrar la tabla.</li>
+                <li>A usar la forma con alias de T-SQL cuando la condición depende de otra tabla.</li>
+                <li>A diferenciar <code>DELETE</code>, <code>TRUNCATE TABLE</code> y <code>DROP TABLE</code>.</li>
+                <li>A entender qué pasa con las claves foráneas y los disparadores.</li>
+                <li>A comprobar cuántas filas se eliminaron con <code>@@ROWCOUNT</code>.</li>
+                <li>A aplicar precauciones antes de ejecutar una sentencia destructiva.</li>
+                <li>A resolver ejercicios con el dataset de la universidad.</li>
+            </ul>
 
             <h2 id="sintaxis">Sintaxis</h2>
-            <!-- Contenido pendiente -->
+            <p>La forma básica en SQL Server es:</p>
+
+            <pre><code>DELETE FROM dbo.Alumnos
+WHERE id_alumno = 13;</code></pre>
+
+            <p>Si se omite <code>WHERE</code>, se eliminan todas las filas de la tabla:</p>
+
+            <pre><code>DELETE FROM dbo.Alumnos;</code></pre>
+
+            <p>Cuando la condición depende de otra tabla, T-SQL permite escribir:</p>
+
+            <pre><code>DELETE A
+FROM dbo.Alumnos AS A
+INNER JOIN dbo.Carreras AS C
+    ON A.id_carrera = C.id_carrera
+WHERE C.nombre_carrera = 'Diseño Gráfico';</code></pre>
+
+            <p>Fijate que el alias <code>A</code> aparece justo después de <code>DELETE</code>. Esa es la sintaxis de SQL Server para indicar qué tabla se va a vaciar de filas.</p>
 
             <h2 id="explicacion">Explicación</h2>
-            <!-- Contenido pendiente -->
+            <p>Analicemos la sentencia simple:</p>
+
+            <ul>
+                <li><code>DELETE FROM</code> anuncia que se eliminarán filas.</li>
+                <li><code>dbo.Alumnos</code> es la tabla de la cual se quitarán registros.</li>
+                <li><code>WHERE id_alumno = 13</code> selecciona únicamente esa fila.</li>
+                <li><code>;</code> cierra la sentencia.</li>
+            </ul>
+
+            <h3>La tabla no desaparece</h3>
+            <p>Después de borrar todas las filas con <code>DELETE FROM dbo.Alumnos;</code>, todavía podés ejecutar:</p>
+
+            <pre><code>SELECT COUNT(*) AS Cantidad
+FROM dbo.Alumnos;</code></pre>
+
+            <p>El resultado será 0, pero la tabla sigue ahí. Esa es la diferencia con <code>DROP TABLE</code>, que elimina el objeto completo.</p>
+
+            <h3>Consecuencias de borrar filas</h3>
+            <p><code>DELETE</code> elimina una fila por vez y registra cada baja. Por eso los <em>triggers</em> de <code>DELETE</code> sí se disparan, a diferencia de lo que ocurre con <code>TRUNCATE TABLE</code>. En una tabla con muchas filas, <code>TRUNCATE</code> suele ser más rápido, pero no permite condición.</p>
+
+            <p>Si otra tabla tiene una clave foránea que apunta a la fila que querés borrar, SQL Server puede impedir la operación. Por ejemplo, no conviene borrar una carrera mientras haya alumnos que la referencian.</p>
+
+            <h3>Identidad y conteo</h3>
+            <p><code>DELETE</code> no reinicia una columna <code>IDENTITY</code>. Si borrás la fila con <code>id_alumno = 13</code>, la próxima inserción no va a usar necesariamente ese número. Quien reinicia el contador en SQL Server es <code>TRUNCATE TABLE</code>.</p>
+
+            <p>Para saber cuántas filas se eliminaron, podés consultar:</p>
+
+            <pre><code>SELECT @@ROWCOUNT AS FilasEliminadas;</code></pre>
+
+            <h3>Comparación rápida</h3>
+            <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                <thead>
+                <tr style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: white;">
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">Sentencia</th>
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">Qué elimina</th>
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">Conserva la tabla</th>
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">Admite WHERE</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr style="background: rgba(139, 92, 246, 0.05);">
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);"><code>DELETE</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Filas elegidas</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Sí</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Sí</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);"><code>TRUNCATE TABLE</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Todas las filas</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Sí</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">No</td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.05);">
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);"><code>DROP TABLE</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">La tabla completa</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);"><strong>No</strong></td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">No</td>
+                </tr>
+                </tbody>
+            </table>
 
             <h2 id="ejemplo-practico">Ejemplo práctico</h2>
-            <!-- Contenido pendiente -->
+            <p>Vamos a trabajar con un recorte de <code>dbo.Carreras</code> y <code>dbo.Alumnos</code>, y después vamos a dar de baja a un alumno que canceló su inscripción.</p>
+
+            <h3>Paso 1: crear y cargar las tablas</h3>
+            <pre><code>CREATE TABLE dbo.CarrerasDelete (
+    id_carrera INT PRIMARY KEY,
+    nombre_carrera VARCHAR(100) NOT NULL
+);
+GO
+
+INSERT INTO dbo.CarrerasDelete (id_carrera, nombre_carrera)
+VALUES
+    (1, 'Ingeniería en Sistemas'),
+    (2, 'Sistemas de Información');
+GO
+
+CREATE TABLE dbo.AlumnosDelete (
+    id_alumno INT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    id_carrera INT NULL,
+    edad INT NOT NULL,
+    CONSTRAINT FK_AlumnosDelete_CarrerasDelete
+        FOREIGN KEY (id_carrera) REFERENCES dbo.CarrerasDelete(id_carrera)
+);
+GO
+
+INSERT INTO dbo.AlumnosDelete (id_alumno, nombre, id_carrera, edad)
+VALUES
+    (1, 'Ana López', 1, 21),
+    (4, 'Diego Torres', 1, 22),
+    (5, 'Elena Gómez', 2, 24),
+    (13, 'Tomás Herrera', NULL, 20);
+GO</code></pre>
+
+            <h3>Paso 2: verificar la fila antes de borrar</h3>
+            <pre><code>SELECT id_alumno, nombre, id_carrera, edad
+FROM dbo.AlumnosDelete
+WHERE id_alumno = 13;</code></pre>
+
+            <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                <thead>
+                <tr style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: white;">
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">id_alumno</th>
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">nombre</th>
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">id_carrera</th>
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">edad</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr style="background: rgba(139, 92, 246, 0.05);">
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">13</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Tomás Herrera</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">NULL</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">20</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h3>Paso 3: eliminar esa fila</h3>
+            <pre><code>DELETE FROM dbo.AlumnosDelete
+WHERE id_alumno = 13;
+
+SELECT @@ROWCOUNT AS FilasEliminadas;</code></pre>
+
+            <p><code>@@ROWCOUNT</code> va justo después del <code>DELETE</code> para reflejar el impacto de esa sentencia, antes de ejecutar cualquier otra consulta.</p>
+
+            <h3>Paso 4: comprobar el resultado</h3>
+            <pre><code>SELECT id_alumno, nombre
+FROM dbo.AlumnosDelete
+ORDER BY id_alumno;</code></pre>
+
+            <p>El listado queda con Ana, Diego y Elena. Tomás ya no aparece. Si querés ver el efecto sobre el total:</p>
+
+            <pre><code>SELECT COUNT(*) AS Cantidad
+FROM dbo.AlumnosDelete;</code></pre>
+
+            <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                <thead>
+                <tr style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: white;">
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">Cantidad</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr style="background: rgba(139, 92, 246, 0.05);">
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">3</td>
+                </tr>
+                </tbody>
+            </table>
 
             <h2 id="caso-real">Caso real</h2>
-            <!-- Contenido pendiente -->
+            <p>Un estudiante canceló su inscripción y la universidad necesita quitar solo su registro de <code>dbo.Alumnos</code>. Las carreras y las materias se mantienen, porque son datos que usa toda la institución. Con <code>WHERE id_alumno = 13</code> se asegura de no afectar a nadie más.</p>
+
+            <p>Si existiera una tabla de inscripciones o notas que referencia a ese alumno, habría que revisar primero esas filas hijas. Borrar el alumno sin ordenar esas dependencias puede terminar en un error de clave foránea o en pérdida de información relacionada.</p>
 
             <h2 id="buenas-practicas">Buenas prácticas</h2>
-            <!-- Contenido pendiente -->
+            <ul>
+                <li><strong>Escribí siempre <code>WHERE</code>:</strong> es la forma de controlar qué se va a borrar.</li>
+                <li><strong>Verificá antes con <code>SELECT</code>:</strong> usá la misma condición para ver las filas afectadas.</li>
+                <li><strong>Preferí la clave primaria:</strong> <code>id_alumno</code> es más seguro que un nombre que puede repetirse.</li>
+                <li><strong>Usá transacciones:</strong> con <code>BEGIN TRANSACTION</code> podés revisar el impacto antes de <code>COMMIT TRANSACTION</code>.</li>
+                <li><strong>Revisá las relaciones:</strong> una clave foránea puede bloquear o advertir sobre el borrado.</li>
+                <li><strong>Consultá <code>@@ROWCOUNT</code>:</strong> confirma que se eliminó la cantidad esperada.</li>
+                <li><strong>No confundas las sentencias:</strong> <code>TRUNCATE</code> vacía, <code>DROP</code> elimina la tabla y <code>DELETE</code> quita filas.</li>
+            </ul>
 
             <h2 id="errores-comunes">Errores comunes</h2>
-            <!-- Contenido pendiente -->
+            <ul>
+                <li><strong>Error:</strong> ejecutar <code>DELETE FROM dbo.Alumnos;</code> sin <code>WHERE</code>. <strong>Solución:</strong> agregar una condición y probarla antes con <code>SELECT</code>.</li>
+                <li><strong>Error:</strong> escribir <code>DELETE * FROM dbo.Alumnos;</code>. <strong>Solución:</strong> en T-SQL se escribe <code>DELETE FROM dbo.Alumnos;</code>.</li>
+                <li><strong>Error:</strong> filtrar por un nombre incompleto, por ejemplo <code>nombre = 'Ana'</code>. <strong>Solución:</strong> usar el valor exacto o una clave primaria.</li>
+                <li><strong>Error:</strong> recibir un error de clave foránea. <strong>Solución:</strong> revisar primero las tablas que referencian al registro.</li>
+                <li><strong>Error:</strong> esperar que <code>DELETE</code> reinicie el <code>IDENTITY</code>. <strong>Solución:</strong> recordar que eso ocurre con <code>TRUNCATE TABLE</code> en SQL Server.</li>
+                <li><strong>Error:</strong> usar un alias en el <code>DELETE</code> distinto del declarado en <code>FROM</code>. <strong>Solución:</strong> mantener el mismo alias: <code>DELETE A FROM dbo.Alumnos AS A ...</code>.</li>
+                <li><strong>Error:</strong> creer que después de <code>DELETE</code> la tabla no existe. <strong>Solución:</strong> consultá <code>COUNT(*)</code>; la tabla sigue disponible.</li>
+            </ul>
 
             <h2 id="ejercicios">Ejercicios propuestos</h2>
-            <!-- Contenido pendiente -->
+
+            <h3>Ejercicio 1 — Baja por clave</h3>
+            <p>En <code>dbo.AlumnosDelete</code>, eliminá al alumno <code>id_alumno = 4</code> y verificá cuántas filas quedan.</p>
+
+            <details style="margin-bottom: 1rem;">
+                <summary style="cursor: pointer; font-weight: 600;">Solución del ejercicio 1</summary>
+                <pre><code>DELETE FROM dbo.AlumnosDelete
+WHERE id_alumno = 4;
+
+SELECT COUNT(*) AS Cantidad
+FROM dbo.AlumnosDelete;</code></pre>
+            </details>
+
+            <h3>Ejercicio 2 — Borrar un grupo</h3>
+            <p>Eliminá todos los alumnos de la carrera 1 y comprobá el resultado con una consulta.</p>
+
+            <details style="margin-bottom: 1rem;">
+                <summary style="cursor: pointer; font-weight: 600;">Solución del ejercicio 2</summary>
+                <pre><code>DELETE FROM dbo.AlumnosDelete
+WHERE id_carrera = 1;
+
+SELECT id_alumno, nombre, id_carrera
+FROM dbo.AlumnosDelete;</code></pre>
+            </details>
+
+            <h3>Ejercicio 3 — Elegir la sentencia</h3>
+            <p>Decidí qué sentencia usar en cada caso: borrar una fila puntual, vaciar una tabla de etapa y eliminar la tabla completa.</p>
+
+            <details style="margin-bottom: 1rem;">
+                <summary style="cursor: pointer; font-weight: 600;">Solución del ejercicio 3</summary>
+                <ul>
+                    <li>Fila puntual: <code>DELETE FROM ... WHERE ...</code>.</li>
+                    <li>Tabla de etapa: <code>TRUNCATE TABLE ...</code>.</li>
+                    <li>Tabla completa: <code>DROP TABLE ...</code>.</li>
+                </ul>
+            </details>
 
             <h2 id="podcast">Podcast relacionado</h2>
-            <!-- Contenido pendiente -->
+            <p>Todavía no hay un episodio específico de <code>DELETE</code>. Para repasar T-SQL y el cuidado que requieren las sentencias que modifican datos, escuchá el podcast real de BDD Fácil.</p>
+
+            <p><a href="../../../seccion-podcast/que-es-tsql.html" style="color: #06b6d4; text-decoration: none;">→ Ir al podcast de T-SQL</a></p>
+
+            <p>También podés comparar con <a href="../ddl/truncate-table.html" style="color: #06b6d4; text-decoration: none;">TRUNCATE TABLE</a> y leer <a href="../que-es-sql.html" style="color: #06b6d4; text-decoration: none;">¿Qué es SQL?</a> si querés volver a lo básico.</p>
 
             <h2 id="resumen">Resumen</h2>
-            <!-- Contenido pendiente -->
+            <ul>
+                <li><code>DELETE</code> elimina filas, pero mantiene la tabla.</li>
+                <li><code>WHERE</code> controla qué filas se borran; sin él se eliminan todas.</li>
+                <li>Se pueden usar alias con <code>DELETE A FROM ...</code> en T-SQL.</li>
+                <li>Dispara triggers de <code>DELETE</code> y respeta claves foráneas.</li>
+                <li>No reinicia el contador <code>IDENTITY</code>.</li>
+                <li>Para vaciar una tabla completa usá <code>TRUNCATE TABLE</code>; para eliminar la tabla usá <code>DROP TABLE</code>.</li>
+            </ul>
 
             <h2 id="articulo-siguiente">Artículo siguiente</h2>
-            <!-- Contenido pendiente -->
+            <p>Este es el último paso de la secuencia DML en la navegación: después de <code>DELETE</code> no hay un botón “Siguiente”. Para cerrar el recorrido, te conviene practicar con los <a href="../ejercicios/ejercicios-consultas.html" style="color: #06b6d4; text-decoration: none;">ejercicios de consultas SQL</a>. Si querés seguir aprendiendo consultas avanzadas, volvé a <a href="subconsultas-from.html" style="color: #06b6d4; text-decoration: none;">Subconsultas en FROM</a>.</p>
 
             <!-- Navegación entre artículos -->
             <div style="display: flex; justify-content: space-between; margin-top: 3rem;">

@@ -73,12 +73,82 @@ function guardarEstado() {
 
 function normalizar(sql) {
     return sql
+        .replace(/\/\*[\s\S]*?\*\//g, " ")
+        .replace(/--[^\n]*/g, " ")
         .toLowerCase()
         .replace(/\[|\]/g, "")
-        .replace(/;\s*/g, " ")
         .replace(/\s+/g, " ")
         .trim();
 }
+
+function estructura(sql) {
+    return normalizar(sql).replace(/'(?:''|[^'])*'/g, "''");
+}
+
+function coincide(sql, expresion) {
+    return expresion.test(estructura(sql));
+}
+
+function coincideConCadenas(sql, expresion) {
+    return expresion.test(normalizar(sql));
+}
+
+function cantidadTuplas(sql) {
+    var tuplas = normalizar(sql).match(/\([^()]*\)/g) || [];
+    return tuplas.filter(function (tupla) {
+        return (tupla.match(/,/g) || []).length >= 3;
+    }).length;
+}
+
+var validadoresEjercicios = [
+    function (sql) {
+        return coincide(sql, /\bcreate\s+database\s+biblioteca\b/) && coincide(sql, /\buse\s+biblioteca\b/);
+    },
+    function (sql) {
+        var e = estructura(sql);
+        return /\bcreate\s+table\s+libros\b/.test(e) && /\bid_libro\b/.test(e) &&
+            /\bprimary\s+key\b/.test(e) && /\btitulo\b/.test(e) && /\bautor\b/.test(e) &&
+            /\banio_publicacion\b/.test(e) && /\bint\b/.test(e) &&
+            (e.match(/varchar\s*\(\s*100\s*\)/g) || []).length >= 2;
+    },
+    function (sql) {
+        var e = estructura(sql);
+        var inserts = (e.match(/\binsert\s+into\s+[\w.]*libros\b/g) || []).length;
+        return inserts >= 5 || (inserts >= 1 && /\bvalues\b/.test(e) && cantidadTuplas(sql) >= 5);
+    },
+    function (sql) {
+        return coincide(sql, /^\s*select\s+\*\s+from\s+[\w.]*libros\s*;?\s*$/);
+    },
+    function (sql) {
+        var e = estructura(sql);
+        return /^\s*select\s+(?:titulo\s*,\s*autor|autor\s*,\s*titulo)\s+from\s+[\w.]*libros\s*;?\s*$/.test(e);
+    },
+    function (sql) {
+        return coincide(sql, /\bselect\b/) && coincide(sql, /\bfrom\s+[\w.]*libros\b/) &&
+            coincide(sql, /\bwhere\s+[\w.]*anio_publicacion\s*>\s*2015\b/);
+    },
+    function (sql) {
+        var e = estructura(sql);
+        return /\bupdate\s+[\w.]*libros\s+set\s+[\w.]*titulo\s*=/.test(e) &&
+            /\bwhere\s+[\w.]*id_libro\s*=/.test(e);
+    },
+    function (sql) {
+        var e = estructura(sql);
+        return /\bdelete\s+from\s+[\w.]*libros\b/.test(e) && /\bwhere\s+[\w.]*id_libro\s*=/.test(e);
+    },
+    function (sql) {
+        return coincide(sql, /\bselect\b/) && coincide(sql, /\bfrom\s+[\w.]*libros\b/) &&
+            coincide(sql, /\border\s+by\s+[\w.]*anio_publicacion\s+desc\b/);
+    },
+    function (sql) {
+        var e = estructura(sql);
+        return /\bcreate\s+database\s+universidad\b/.test(e) && /\buse\s+universidad\b/.test(e) &&
+            /\bcreate\s+table\s+alumnos\b/.test(e) && /\bid_alumno\b/.test(e) && /\bnombre\b/.test(e) &&
+            /\bapellido\b/.test(e) && /\bedad\b/.test(e) && /\binsert\s+into\s+[\w.]*alumnos\b/.test(e) &&
+            cantidadTuplas(sql) >= 5 && /\bselect\b/.test(e) &&
+            /\bwhere\s+edad\s*>\s*20\b/.test(e) && /\border\s+by\s+apellido\b/.test(e);
+    }
+];
 
 function getIntentos(index) {
     return estado.intentos[index] || 0;
@@ -120,10 +190,10 @@ function corregir(index) {
         return;
     }
 
-    var solucionNormalizada = normalizar(ejerciciosData[index].solucion);
-    var respuestaNormalizada = normalizar(respuesta);
+    var validador = validadoresEjercicios[index];
+    var esCorrecta = typeof validador === "function" ? validador(respuesta) : false;
 
-    if (respuestaNormalizada === solucionNormalizada) {
+    if (esCorrecta) {
         resultado.className = "result-message result-correct";
         resultado.innerHTML = "✅ Correcto. Excelente trabajo.";
         marcarCompletado(index);
@@ -205,6 +275,7 @@ function mostrarEjercicio(index) {
     actualizarProgreso();
     actualizarDots();
     actualizarEstadoUI(index);
+    actualizarBotonesNav();
 
     var container = document.querySelector(".exercise-container");
     if (container) {

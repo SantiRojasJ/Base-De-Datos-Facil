@@ -2,13 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
     <url>
-        <loc>https://bdd-facil.netlify.app/bienvenida.html</loc>
-        <lastmod>2026-09-17</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>1.0</priority>
-    </url>
-
-    <url>
         <loc>https://bdd-facil.netlify.app/</loc>
         <lastmod>2026-04-29</lastmod>
         <changefreq>weekly</changefreq>
@@ -129,6 +122,13 @@
     </url>
 
     <url>
+        <loc>https://bdd-facil.netlify.app/articulos/base-de-datos-relacionales/dml/subconsultas-from.html</loc>
+        <lastmod>2026-07-28</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
         <loc>https://bdd-facil.netlify.app/articulos/base-de-datos-relacionales/dml/update.html</loc>
         <lastmod>2026-07-28</lastmod>
         <changefreq>weekly</changefreq>
@@ -175,21 +175,6 @@
         <lastmod>2026-07-16</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
-    </url>
-
-    <url>
-        <loc>https://bdd-facil.netlify.app/legal/privacidad.html</loc>
-        <lastmod>2026-04-29</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-
-    </url>
-
-    <url>
-        <loc>https://bdd-facil.netlify.app/legal/terminos.html</loc>
-        <lastmod>2026-04-29</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
     </url>
 
 </urlset>

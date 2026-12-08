@@ -687,37 +687,6 @@ body::before {
 }
 
 /* ===================================
-   ADSENSE PLACEHOLDERS
-   =================================== */
-.ad-horizontal {
-    background: linear-gradient(135deg, rgba(0,240,255,0.04), rgba(255,0,170,0.04));
-    border: 1px dashed rgba(0,240,255,0.2);
-    border-radius: 12px;
-    padding: 3rem;
-    text-align: center;
-    margin: 3rem 0;
-    min-height: 90px;
-}
-
-.ad-in-content {
-    background: linear-gradient(135deg, rgba(0,240,255,0.04), rgba(255,0,170,0.04));
-    border: 1px dashed rgba(0,240,255,0.2);
-    border-radius: 12px;
-    padding: 2rem;
-    text-align: center;
-    margin: 3rem auto;
-    max-width: 336px;
-    min-height: 280px;
-}
-
-.ad-horizontal small,
-.ad-in-content small {
-    color: var(--text-dim);
-    font-size: 0.85em;
-    font-family: 'Fira Code', monospace;
-}
-
-/* ===================================
    FOOTER
    =================================== */
 .footer {

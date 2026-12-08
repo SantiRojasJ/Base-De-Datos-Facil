@@ -31,9 +31,42 @@
     <link rel="icon" type="image/png" href="../../../imagenes/logo.png">
     <link rel="stylesheet" href="../../../css/StyleEjercicios.css">
     <script src="../../../js/ejercicios-consultas.js" defer></script>
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1323641111499660"
-         crossorigin="anonymous"></script>
+    <script type="module" src="../../../js/pglite-editor.js"></script>
+    <!-- Datos estructurados -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "Ejercicios Consultas SQL",
+            "description": "Practicá SQL con 10 ejercicios de consultas: JOIN, GROUP BY, HAVING, subconsultas, LIKE, BETWEEN y más con validación automática.",
+            "author": {
+                "@type": "Organization",
+                "name": "BDD Fácil"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "BDD Fácil"
+            },
+            "inLanguage": "es",
+            "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "https://bdd-facil.netlify.app/articulos/base-de-datos-relacionales/ejercicios/ejercicios-consultas.html"
+            }
+        }
+    </script>
+    <!-- Consentimiento previo a AdSense -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+    </script>
+    <script defer src="/cookies/index.js"></script>
 </head>
 
 <body>
@@ -55,6 +88,7 @@
             <li><a href="../sql-server.html">SQL Server</a></li>
             <li><a href="../que-es-tsql.html">¿Qué es T-SQL?</a></li>
             <li><a href="../sentencias-ddl-tipos-datos.html">DDL y Tipos de Datos</a></li>
+            <li><a href="../dml/subconsultas-from.html">Subconsultas en FROM</a></li>
         </ul>
 
         <h4 class="sidebar-section">🧠 Base de datos NoSQL</h4>
@@ -124,6 +158,96 @@
                 <div class="progress-bar">
                     <div class="progress-fill" style="width: 0%"></div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREPARACIÓN DEL ENTORNO -->
+    <section class="exercise-card preparation-card">
+        <div class="exercise-top">
+            <span class="exercise-number">⚙️</span>
+            <div class="exercise-title-group">
+                <span class="exercise-tag">Configuración</span>
+                <h2 class="exercise-title">Preparación del entorno</h2>
+            </div>
+        </div>
+
+        <div class="exercise-statement">
+            <p>Antes de empezar, descargá y ejecutá este script para crear la base de datos y las tablas con datos de prueba que usan los ejercicios (<strong>Alumnos</strong>, <strong>Carreras</strong> y <strong>Materias</strong>).</p>
+
+            <p><strong>¿Qué necesitás?</strong></p>
+            <ul>
+                <li><strong>SQL Server</strong> y <strong>SQL Server Management Studio (SSMS)</strong> instalados en tu equipo.</li>
+            </ul>
+
+            <p><strong>Cómo usar el script</strong></p>
+            <ol>
+                <li>Descargá el archivo: <a href="../../../sql/preparacion-entorno-consultas.sql" download>preparacion-entorno-consultas.sql</a>.</li>
+                <li>Abrí <strong>SQL Server Management Studio</strong> y conectate a tu instancia de SQL Server.</li>
+                <li>En el menú, elegí <strong>Archivo &gt; Abrir &gt; Archivo…</strong> y seleccioná el script descargado (o arrastralo a SSMS).</li>
+                <li>Presioná <strong>Ejecutar</strong> (o la tecla <strong>F5</strong>) para correr el script completo.</li>
+            </ol>
+
+            <p><strong>Comprobá que se creó correctamente</strong></p>
+            <ul>
+                <li>En el Explorador de objetos, actualizá <strong>Bases de datos</strong> y verificá que exista <code>BDDFacilConsultas</code>.</li>
+                <li>Dentro de la base, revisá que aparezcan las tablas <code>dbo.Alumnos</code>, <code>dbo.Carreras</code> y <code>dbo.Materias</code>.</li>
+                <li>Podés probar con: <code>SELECT * FROM dbo.Alumnos;</code> (y lo mismo para las otras tablas) para ver los datos de prueba.</li>
+            </ul>
+
+            <p><strong>Para empezar a resolver</strong></p>
+            <p>Asegurate de trabajar sobre la base creada (por ejemplo, ejecutando <code>USE BDDFacilConsultas;</code> o seleccionándola en la lista de bases de SSMS) y luego resolvé los ejercicios de abajo.</p>
+
+            <p><em>El script es seguro para ejecuciones repetidas: crea la base y las tablas solo si no existen, e inserta los datos solo si las tablas están vacías (no borra nada de tu entorno).</em></p>
+        </div>
+    </section>
+
+    <!-- EDITOR SQL ONLINE (PGLITE) -->
+    <section class="exercise-card lab-card" id="sql-lab" aria-labelledby="lab-titulo">
+        <div class="exercise-top">
+            <span class="exercise-number">⌨️</span>
+            <div class="exercise-title-group">
+                <span class="exercise-tag">Navegador</span>
+                <h2 class="exercise-title" id="lab-titulo">Editor SQL online</h2>
+            </div>
+        </div>
+
+        <div class="lab-body">
+            <p class="lab-motor"><strong>Motor online: PostgreSQL mediante PGlite.</strong> No es SQL Server: las soluciones de esta página funcionan en ambos motores, pero la sintaxis propia de SQL Server (por ejemplo <code>GO</code>, <code>USE</code> o <code>CROSS APPLY</code>) no se usa acá.</p>
+            <p>Probá las consultas sin instalar nada: PostgreSQL se ejecuta dentro de tu navegador, sin cuentas, sin backend y sin enviar tus consultas a ningún servidor. El entorno se guarda únicamente en el almacenamiento local de este navegador (IndexedDB) y podés restablecerlo cuando quieras.</p>
+
+            <p class="lab-estado" id="lab-estado" role="status" aria-live="polite">El motor todavía no se inició.</p>
+            <button type="button" class="btn-corregir" id="lab-iniciar">Iniciar motor PostgreSQL</button>
+
+            <div class="lab-controles" id="lab-controles" hidden>
+                <div class="lab-fila">
+                    <div class="lab-campo">
+                        <label for="lab-ejercicio">Ejercicio</label>
+                        <select id="lab-ejercicio"></select>
+                    </div>
+                    <div class="lab-acciones-texto">
+                        <button type="button" class="lab-boton-secundario" id="lab-consigna">Ver consigna</button>
+                        <button type="button" class="lab-boton-secundario" id="lab-ejemplo">Recuperar consulta de ejemplo</button>
+                    </div>
+                </div>
+
+                <div class="lab-consigna" id="lab-consigna-texto" hidden></div>
+
+                <label for="lab-sql">Tu consulta SQL</label>
+                <textarea id="lab-sql" class="lab-sql" spellcheck="false" rows="10" placeholder="SELECT ..."></textarea>
+
+                <div class="lab-botones">
+                    <button type="button" class="btn-corregir" id="lab-ejecutar">Ejecutar consulta</button>
+                    <button type="button" class="btn-corregir" id="lab-corregir">Corregir ejercicio</button>
+                    <button type="button" class="lab-boton-secundario" id="lab-reiniciar">Reiniciar entorno</button>
+                </div>
+
+                <div class="lab-resultado lab-resultado-neutro" id="lab-resultado" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="lab-nota">
+                <p><strong>Cómo corrige:</strong> ejecuta tu consulta y la solución de referencia sobre los mismos datos y compara las filas devueltas. Acepta alias y formas distintas siempre que el resultado sea equivalente. La corrección automática solo admite una consulta <code>SELECT</code> por ejercicio; el editor libre permite otras sentencias y el botón «Reiniciar entorno» restaura las tablas de práctica sin afectar otros datos del navegador.</p>
+                <p><strong>Modalidad local opcional:</strong> si querés practicar con SQL Server y SSMS, descargá el <a href="../../../sql/preparacion-entorno-consultas.sql" download>script de preparación para SQL Server</a>. Está separado del <a href="../../../sql/preparacion-entorno-consultas-postgresql.sql" download>script para PostgreSQL</a> para no mezclar dialectos.</p>
             </div>
         </div>
     </section>
@@ -598,6 +722,7 @@ ORDER BY A.nombre ASC;</code></pre>
                 </ul>
                 <p>Mostrar el <strong>nombre de la carrera</strong>, la <strong>cantidad de alumnos</strong> y la <strong>cantidad de materias</strong> de cada carrera.</p>
                 <p>Mostrar solo las carreras con <strong>más de 2 alumnos</strong>, ordenadas por cantidad de alumnos de mayor a menor.</p>
+                <p>💡 Antes de resolverlo, repasá <a href="../dml/subconsultas-from.html" style="color: #06b6d4; font-weight: 600;">Subconsultas en FROM: usar una consulta como tabla</a>.</p>
             </div>
 
             <div class="answer-area">
@@ -613,7 +738,7 @@ ORDER BY A.nombre ASC;</code></pre>
             <div class="hint-area" id="pista-9">
                 <div class="hint-inner">
                     <span class="hint-label">💡 Pista</span>
-                    <p class="hint-text">Usá CROSS APPLY para calcular la cantidad de alumnos y de materias por carrera, o combiná JOINs con GROUP BY y HAVING.</p>
+                    <p class="hint-text">Agrupá los alumnos por carrera y contá cuántos hay. Usá HAVING para quedarte solo con las carreras de más de dos alumnos. Después, agrupá las materias por carrera y contalas. Usá ambas consultas como subconsultas dentro de FROM, relacioná los resultados con Carreras mediante JOIN y ordená por cantidad de alumnos de forma descendente.</p>
                 </div>
             </div>
 
@@ -625,19 +750,31 @@ ORDER BY A.nombre ASC;</code></pre>
     A.cantidad_alumnos,
     M.cantidad_materias
 FROM Carreras C
-CROSS APPLY (
-    SELECT COUNT(*) AS cantidad_alumnos
+INNER JOIN (
+    SELECT id_carrera, COUNT(*) AS cantidad_alumnos
     FROM Alumnos
-    WHERE id_carrera = C.id_carrera
-) AS A
-CROSS APPLY (
-    SELECT COUNT(*) AS cantidad_materias
+    GROUP BY id_carrera
+    HAVING COUNT(*) > 2
+) AS A ON A.id_carrera = C.id_carrera
+INNER JOIN (
+    SELECT id_carrera, COUNT(*) AS cantidad_materias
     FROM Materias
-    WHERE id_carrera = C.id_carrera
-) AS M
-WHERE A.cantidad_alumnos > 2
+    GROUP BY id_carrera
+) AS M ON M.id_carrera = C.id_carrera
 ORDER BY A.cantidad_alumnos DESC;</code></pre>
                 </div>
+            </div>
+
+            <div class="exercise-statement" style="margin-top: 1.5rem;">
+                <h3>Explicación de la solución</h3>
+                <p>La idea es preparar dos resultados pequeños antes de juntarlos, porque <strong>Alumnos</strong> y <strong>Materias</strong> son dos relaciones distintas con la misma carrera. Si unieramos las tres tablas directamente, cada alumno se combinaría con cada materia y los conteos saldrían multiplicados.</p>
+                <ol>
+                    <li>La primera subconsulta agrupa <code>Alumnos</code> por <code>id_carrera</code>, cuenta con <code>COUNT(*)</code> y usa <code>HAVING COUNT(*) &gt; 2</code> para dejar solo las carreras con más de dos alumnos. El resultado se llama <code>A</code> y expone <code>cantidad_alumnos</code>.</li>
+                    <li>La segunda subconsulta agrupa <code>Materias</code> por <code>id_carrera</code> y cuenta cada grupo. El resultado se llama <code>M</code> y expone <code>cantidad_materias</code>. No lleva <code>HAVING</code> porque queremos contar las materias de todas las carreras.</li>
+                    <li>Los dos resultados se unen con <code>Carreras</code> mediante <code>INNER JOIN ... ON id_carrera = id_carrera</code>. Cada tabla derivada tiene su alias (<code>A</code> y <code>M</code>) para poder referirse a sus columnas desde la consulta exterior.</li>
+                    <li>Por último, <code>ORDER BY A.cantidad_alumnos DESC</code> muestra primero las carreras con más alumnos.</li>
+                </ol>
+                <p>Esta solución usa únicamente subconsultas en <code>FROM</code>, agregación, <code>JOIN</code>, <code>HAVING</code> y <code>ORDER BY</code>: funciona igual en PostgreSQL y en SQL Server. Si querés repasar el tema, volvé a <a href="../dml/subconsultas-from.html" style="color: #06b6d4; font-weight: 600;">Subconsultas en FROM: usar una consulta como tabla</a>.</p>
             </div>
 
             <div class="exercise-actions">

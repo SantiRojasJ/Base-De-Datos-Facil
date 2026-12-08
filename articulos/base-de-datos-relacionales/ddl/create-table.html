@@ -62,9 +62,19 @@
         }
     </script>
 
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1323641111499660"
-            crossorigin="anonymous"></script>
+    <!-- Consentimiento previo a AdSense -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+    </script>
+    <script defer src="/cookies/index.js"></script>
 </head>
 
 <body>
@@ -81,7 +91,7 @@
             </li>
             <li><span style="color: #64748b;">/</span></li>
             <li>
-                <a href="../../sentencias-ddl-tipos-datos.html" style="color: #06b6d4; text-decoration: none;">DDL</a>
+                <a href="../sentencias-ddl-tipos-datos.html" style="color: #06b6d4; text-decoration: none;">DDL</a>
             </li>
             <li><span style="color: #64748b;">/</span></li>
             <li aria-current="page" style="color: #94a3b8;">CREATE TABLE</li>
@@ -569,4 +579,3 @@
 
 </body>
 </html>
-```

@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO Básico -->
-    <title>INSERT: Insertar Datos en SQL | BDD Facil</title>
+    <title>INSERT: Insertar Datos en SQL | BDD Fácil</title>
     <meta name="description" content="Aprende a usar el comando INSERT en SQL para agregar nuevos registros a una tabla. Sintaxis, ejemplos y buenas prácticas.">
     <meta name="keywords" content="INSERT, SQL, insertar datos, DML, agregar registros, INSERT INTO">
-    <meta name="author" content="BDD Facil">
+    <meta name="author" content="BDD Fácil">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph -->
@@ -16,7 +16,7 @@
     <meta property="og:description" content="Aprende a usar el comando INSERT en SQL para agregar nuevos registros a una tabla.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://bdd-facil.netlify.app/articulos/base-de-datos-relacionales/dml/insert.html">
-    <meta property="og:site_name" content="BDD Facil">
+    <meta property="og:site_name" content="BDD Fácil">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary">
@@ -25,7 +25,7 @@
 
     <!-- Article Meta -->
     <meta property="article:published_time" content="2026-07-28">
-    <meta property="article:author" content="BDD Facil">
+    <meta property="article:author" content="BDD Fácil">
     <meta property="article:section" content="DML">
 
     <!-- Canonical URL -->
@@ -46,11 +46,11 @@
         "description": "Aprende a usar el comando INSERT en SQL para agregar nuevos registros a una tabla. Sintaxis, ejemplos y buenas prácticas.",
         "author": {
             "@type": "Organization",
-            "name": "BDD Facil"
+            "name": "BDD Fácil"
         },
         "publisher": {
             "@type": "Organization",
-            "name": "BDD Facil"
+            "name": "BDD Fácil"
         },
         "datePublished": "2026-07-28",
         "inLanguage": "es",
@@ -60,9 +60,19 @@
         }
     }
     </script>
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1323641111499660"
-         crossorigin="anonymous"></script>
+    <!-- Consentimiento previo a AdSense -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+    </script>
+    <script defer src="/cookies/index.js"></script>
 </head>
 <body>
 
@@ -74,7 +84,7 @@
         <ol style="list-style: none; display: flex; gap: 0.5rem; padding: 0;">
             <li><a href="../../../index.html" style="color: #06b6d4; text-decoration: none;">Inicio</a></li>
             <li><span style="color: #64748b;">/</span></li>
-            <li><a href="../../sentencias-ddl-tipos-datos.html" style="color: #06b6d4; text-decoration: none;">DML</a></li>
+            <li><a href="../sentencias-ddl-tipos-datos.html" style="color: #06b6d4; text-decoration: none;">DDL</a></li>
             <li><span style="color: #64748b;">/</span></li>
             <li aria-current="page" style="color: #94a3b8;">INSERT</li>
         </ol>
@@ -109,40 +119,266 @@
             </section>
 
             <h2 id="introduccion">Introducción</h2>
-            <!-- Contenido pendiente -->
+            <p><code>INSERT</code> agrega filas nuevas a una tabla que ya existe. Lo usás para cargar datos iniciales, registrar una inscripción, guardar un alta o incorporar el resultado de otra consulta. Antes de insertar, la tabla tiene que estar creada: si necesitás repasar esa parte, mirá <a href="../ddl/create-table.html" style="color: #06b6d4; text-decoration: none;">CREATE TABLE</a>.</p>
+
+            <p>En SQL Server la forma habitual es <code>INSERT INTO ... (columnas) VALUES (...)</code>. La sentencia pertenece a DML (<em>Data Manipulation Language</em>) porque manipula datos, no la estructura de la base.</p>
+
+            <p>Una idea importante: insertar siempre crea filas nuevas; no modifica las que ya están. Para cambiar valores existentes vas a usar <a href="update.html" style="color: #06b6d4; text-decoration: none;">UPDATE</a>. Y para leer lo que cargaste, vas a usar <a href="select.html" style="color: #06b6d4; text-decoration: none;">SELECT</a>.</p>
 
             <h2 id="que-aprenderas">¿Qué aprenderás?</h2>
-            <!-- Contenido pendiente -->
+            <p>En este artículo vas a aprender:</p>
+
+            <ul>
+                <li>Qué hace <code>INSERT INTO</code> y cuándo usarlo.</li>
+                <li>A escribir la lista de columnas y los valores en el orden correcto.</li>
+                <li>A insertar varias filas en una sola sentencia.</li>
+                <li>A dejar que SQL Server genere valores con <code>IDENTITY</code> y <code>GETDATE()</code>.</li>
+                <li>A cargar datos desde otra tabla con <code>INSERT ... SELECT</code>.</li>
+                <li>A ver los valores insertados con <code>OUTPUT</code> en T-SQL.</li>
+                <li>A respetar claves primarias, foráneas y columnas <code>NOT NULL</code>.</li>
+                <li>A detectar errores frecuentes de carga.</li>
+                <li>A aplicar el comando en un caso de inscripciones universitarias.</li>
+            </ul>
 
             <h2 id="sintaxis">Sintaxis</h2>
-            <!-- Contenido pendiente -->
+            <p>La estructura general en SQL Server es:</p>
+
+            <pre><code>INSERT INTO dbo.Tabla (columna1, columna2)
+VALUES (valor1, valor2);</code></pre>
+
+            <p>Para agregar varias filas, separás cada grupo de valores con una coma:</p>
+
+            <pre><code>INSERT INTO dbo.Alumnos (nombre, id_carrera, edad)
+VALUES
+    ('Ana López', 1, 21),
+    ('Bruno Díaz', 1, 23),
+    ('Elena Gómez', 2, 24);</code></pre>
+
+            <p>También podés insertar filas tomando datos de otra tabla:</p>
+
+            <pre><code>INSERT INTO dbo.AlumnosDestino (nombre, id_carrera, edad)
+SELECT nombre, id_carrera, edad
+FROM dbo.Alumnos
+WHERE id_carrera = 1;</code></pre>
+
+            <p>Cuando una tabla tiene <code>IDENTITY</code>, no incluyas esa columna en la lista. SQL Server la completa automáticamente.</p>
 
             <h2 id="explicacion">Explicación</h2>
-            <!-- Contenido pendiente -->
+            <p>Vamos por partes, usando una sentencia concreta:</p>
+
+            <pre><code>INSERT INTO dbo.AlumnosDemo (nombre, id_carrera)
+VALUES ('Ana López', 1);</code></pre>
+
+            <ul>
+                <li><code>INSERT INTO</code> anuncia que se van a agregar filas.</li>
+                <li><code>dbo.AlumnosDemo</code> es la tabla destino, con su esquema.</li>
+                <li><code>(nombre, id_carrera)</code> es la lista de columnas que vas a completar.</li>
+                <li><code>VALUES</code> introduce los datos.</li>
+                <li><code>('Ana López', 1)</code> es una fila: el texto entre comillas simples y el número sin comillas.</li>
+                <li><code>;</code> cierra la sentencia.</li>
+            </ul>
+
+            <h3>El orden importa</h3>
+            <p>La primera columna de la lista recibe el primer valor, la segunda recibe el segundo, y así sucesivamente. Si escribiste <code>(nombre, id_carrera)</code>, no podés pasar primero el número. Podés cambiar el orden de la lista, pero entonces tenés que cambiar también el orden de los valores.</p>
+
+            <p>Escribir siempre la lista de columnas es una buena costumbre: si mañana aparece una columna nueva con un valor por defecto, tu sentencia sigue funcionando.</p>
+
+            <h3>Valores automáticos</h3>
+            <p>En tablas con <code>id_alumno INT IDENTITY(1,1)</code>, SQL Server asigna el número. Si la tabla tiene <code>fecha_alta DATETIME NOT NULL DEFAULT GETDATE()</code> y omitís esa columna, se guarda la fecha y hora actuales. No hace falta escribir <code>GETDATE()</code> en cada inserción.</p>
+
+            <p>En cambio, una columna <code>NOT NULL</code> sin valor por defecto sí o sí necesita un valor. Si no lo pasás, SQL Server rechaza la fila.</p>
+
+            <h3>Insertar desde otra consulta</h3>
+            <p>Con <code>INSERT ... SELECT</code> podés copiar filas ya existentes. Es muy útil para migrar datos o llenar una tabla de trabajo a partir del dataset de la universidad. La consulta <code>SELECT</code> debe devolver la misma cantidad de columnas y tipos compatibles con la lista de destino.</p>
+
+            <h3>Ver qué se insertó</h3>
+            <p>En T-SQL podés usar <code>OUTPUT</code> para devolver los valores recién creados:</p>
+
+            <pre><code>INSERT INTO dbo.AlumnosDemo (nombre, id_carrera)
+OUTPUT inserted.id_alumno, inserted.nombre
+VALUES ('Elena Gómez', 2);</code></pre>
+
+            <p>Otros motores usan otra palabra clave para lo mismo; acá usamos la sintaxis de SQL Server y no mezclamos dialectos.</p>
 
             <h2 id="ejemplo-practico">Ejemplo práctico</h2>
-            <!-- Contenido pendiente -->
+            <p>Vamos a armar un ejemplo completo con carreras y alumnos, parecido al script de preparación del entorno del sitio.</p>
+
+            <h3>Paso 1: crear las tablas</h3>
+            <pre><code>CREATE TABLE dbo.CarrerasDemo (
+    id_carrera INT PRIMARY KEY,
+    nombre_carrera VARCHAR(100) NOT NULL
+);
+GO
+
+INSERT INTO dbo.CarrerasDemo (id_carrera, nombre_carrera)
+VALUES
+    (1, 'Ingeniería en Sistemas'),
+    (2, 'Sistemas de Información');
+GO
+
+CREATE TABLE dbo.AlumnosDemo (
+    id_alumno INT IDENTITY(1,1) PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    id_carrera INT NOT NULL,
+    fecha_alta DATETIME NOT NULL DEFAULT GETDATE(),
+    CONSTRAINT FK_AlumnosDemo_CarrerasDemo
+        FOREIGN KEY (id_carrera) REFERENCES dbo.CarrerasDemo(id_carrera)
+);
+GO</code></pre>
+
+            <p>La clave foránea exige que <code>id_carrera</code> exista en <code>dbo.CarrerasDemo</code> antes de insertar el alumno.</p>
+
+            <h3>Paso 2: insertar tres alumnos</h3>
+            <pre><code>INSERT INTO dbo.AlumnosDemo (nombre, id_carrera)
+VALUES
+    ('Ana López', 1),
+    ('Bruno Díaz', 1),
+    ('Elena Gómez', 2);</code></pre>
+
+            <h3>Paso 3: consultar el resultado</h3>
+            <pre><code>SELECT id_alumno, nombre, id_carrera, fecha_alta
+FROM dbo.AlumnosDemo
+ORDER BY id_alumno;</code></pre>
+
+            <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                <thead>
+                <tr style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: white;">
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">id_alumno</th>
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">nombre</th>
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">id_carrera</th>
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">fecha_alta</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr style="background: rgba(139, 92, 246, 0.05);">
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">1</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Ana López</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">1</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">fecha/hora actual</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">2</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Bruno Díaz</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">1</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">fecha/hora actual</td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.05);">
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">3</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Elena Gómez</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">2</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">fecha/hora actual</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h3>Paso 4: insertar y recuperar el nuevo identificador</h3>
+            <pre><code>INSERT INTO dbo.AlumnosDemo (nombre, id_carrera)
+OUTPUT inserted.id_alumno, inserted.nombre
+VALUES ('Tomás Herrera', 2);</code></pre>
+
+            <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                <thead>
+                <tr style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: white;">
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">id_alumno</th>
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">nombre</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr style="background: rgba(139, 92, 246, 0.05);">
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">4</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Tomás Herrera</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <p>El número 4 aparece porque <code>IDENTITY</code> sigue la secuencia y no se reinicia con una inserción normal.</p>
 
             <h2 id="caso-real">Caso real</h2>
-            <!-- Contenido pendiente -->
+            <p>En el sistema de inscripciones de una universidad, el formulario pide nombre y carrera. La aplicación no envía el número de alumno ni la fecha: la base los genera con <code>IDENTITY</code> y <code>GETDATE()</code>. La clave foránea hacia <code>Carreras</code> evita que alguien cargue <code>id_carrera = 99</code> si esa carrera no existe.</p>
+
+            <p>Después de guardar, el sistema muestra el nuevo <code>id_alumno</code> usando <code>OUTPUT</code>. Así puede redirigir al usuario a su legajo recién creado sin hacer una segunda consulta innecesaria.</p>
 
             <h2 id="buenas-practicas">Buenas prácticas</h2>
-            <!-- Contenido pendiente -->
+            <ul>
+                <li><strong>Escribí siempre la lista de columnas:</strong> hace la sentencia clara y resiste cambios de estructura.</li>
+                <li><strong>Usá comillas simples para texto:</strong> por ejemplo, <code>'Ana López'</code>.</li>
+                <li><strong>No inserts en la columna <code>IDENTITY</code>:</strong> dejá que SQL Server la genere.</li>
+                <li><strong>Respetá las claves foráneas:</strong> cargá primero las carreras y después los alumnos.</li>
+                <li><strong>Indicá el esquema:</strong> <code>dbo.AlumnosDemo</code> evita confusiones.</li>
+                <li><strong>Validá los datos antes de cargar:</strong> un nombre vacío o una edad negativa pueden generar problemas después.</li>
+                <li><strong>Usá parámetros desde la aplicación:</strong> no armes sentencias concatenando texto del usuario.</li>
+                <li><strong>Verificá con <code>SELECT</code>:</strong> después de insertar, comprobá qué filas quedaron.</li>
+            </ul>
 
             <h2 id="errores-comunes">Errores comunes</h2>
-            <!-- Contenido pendiente -->
+            <ul>
+                <li><strong>Error:</strong> <em>Cannot insert the value NULL into column</em>. <strong>Solución:</strong> completá esa columna o revisá si tiene un <code>DEFAULT</code> válido.</li>
+                <li><strong>Error:</strong> <em>Violation of PRIMARY KEY constraint</em>. <strong>Solución:</strong> no repitas el valor de la clave; si es <code>IDENTITY</code>, no la escribas en la lista.</li>
+                <li><strong>Error:</strong> <em>Violation of FOREIGN KEY constraint</em>. <strong>Solución:</strong> confirmá que el <code>id_carrera</code> existe en la tabla referenciada.</li>
+                <li><strong>Error:</strong> <em>Cannot insert explicit value for identity column</em>. <strong>Solución:</strong> quitá la columna <code>IDENTITY</code> de la lista de columnas.</li>
+                <li><strong>Error:</strong> distinta cantidad de columnas y valores. <strong>Solución:</strong> contá los elementos de ambos lados y respetá el orden.</li>
+                <li><strong>Error:</strong> escribir el texto con comillas dobles. <strong>Solución:</strong> en T-SQL usá comillas simples: <code>'Ana López'</code>.</li>
+                <li><strong>Error:</strong> creer que <code>INSERT</code> corrige un registro existente. <strong>Solución:</strong> usá <a href="update.html" style="color: #06b6d4; text-decoration: none;">UPDATE</a> para modificar filas.</li>
+            </ul>
 
             <h2 id="ejercicios">Ejercicios propuestos</h2>
-            <!-- Contenido pendiente -->
+
+            <h3>Ejercicio 1 — Alta simple</h3>
+            <p>Usando <code>dbo.AlumnosDemo</code>, insertá a <code>'Carla Pérez'</code> en la carrera 1 y comprobá el número asignado con <code>OUTPUT</code>.</p>
+
+            <details style="margin-bottom: 1rem;">
+                <summary style="cursor: pointer; font-weight: 600;">Solución del ejercicio 1</summary>
+                <pre><code>INSERT INTO dbo.AlumnosDemo (nombre, id_carrera)
+OUTPUT inserted.id_alumno, inserted.nombre
+VALUES ('Carla Pérez', 1);</code></pre>
+            </details>
+
+            <h3>Ejercicio 2 — Encontrar el error</h3>
+            <p>Un compañero escribe esta sentencia. ¿Qué falla y cómo la corregís?</p>
+
+            <pre><code>INSERT INTO dbo.AlumnosDemo (id_alumno, nombre, id_carrera)
+VALUES (99, 'Lucía Fernández', 3);</code></pre>
+
+            <details style="margin-bottom: 1rem;">
+                <summary style="cursor: pointer; font-weight: 600;">Solución del ejercicio 2</summary>
+                <p>Fallan dos cosas: se está intentando cargar la columna <code>IDENTITY</code> y la carrera 3 no existe en <code>dbo.CarrerasDemo</code>.</p>
+                <pre><code>INSERT INTO dbo.CarrerasDemo (id_carrera, nombre_carrera)
+VALUES (3, 'Administración de Empresas');
+
+INSERT INTO dbo.AlumnosDemo (nombre, id_carrera)
+VALUES ('Lucía Fernández', 3);</code></pre>
+            </details>
+
+            <h3>Ejercicio 3 — Cargar desde otra tabla</h3>
+            <p>Si ya ejecutaste el script de consultas del sitio, copiá a <code>dbo.AlumnosDemo</code> los alumnos de <code>dbo.Alumnos</code> que pertenecen a la carrera 1.</p>
+
+            <details style="margin-bottom: 1rem;">
+                <summary style="cursor: pointer; font-weight: 600;">Solución del ejercicio 3</summary>
+                <pre><code>INSERT INTO dbo.AlumnosDemo (nombre, id_carrera)
+SELECT nombre, id_carrera
+FROM dbo.Alumnos
+WHERE id_carrera = 1;</code></pre>
+            </details>
 
             <h2 id="podcast">Podcast relacionado</h2>
-            <!-- Contenido pendiente -->
+            <p>No hay todavía un episodio dedicado exclusivamente a <code>INSERT</code>. Para repasar qué es SQL y cómo se forman las sentencias, escuchá el podcast real de BDD Fácil sobre SQL.</p>
+
+            <p><a href="../../../seccion-podcast/que-es-sql.html" style="color: #06b6d4; text-decoration: none;">→ Ir al podcast de SQL</a></p>
+
+            <p>También podés leer el <a href="../que-es-sql.html" style="color: #06b6d4; text-decoration: none;">artículo ¿Qué es SQL?</a> antes de volver a <a href="select.html" style="color: #06b6d4; text-decoration: none;">SELECT</a>.</p>
 
             <h2 id="resumen">Resumen</h2>
-            <!-- Contenido pendiente -->
+            <ul>
+                <li><code>INSERT</code> agrega filas nuevas a una tabla existente.</li>
+                <li>La lista de columnas y la lista de valores deben coincidir en cantidad y orden.</li>
+                <li>Las columnas <code>IDENTITY</code> y las que tienen <code>DEFAULT GETDATE()</code> se completan solas.</li>
+                <li><code>INSERT ... SELECT</code> permite cargar filas desde otra tabla.</li>
+                <li><code>OUTPUT inserted...</code> muestra los valores creados en SQL Server.</li>
+                <li>Las restricciones <code>NOT NULL</code>, primary key y foreign key protegen la calidad de los datos.</li>
+            </ul>
 
             <h2 id="articulo-siguiente">Artículo siguiente</h2>
-            <!-- Contenido pendiente -->
+            <p>Ahora que sabés cargar datos, el siguiente paso es consultarlos. En <a href="select.html" style="color: #06b6d4; text-decoration: none;">SELECT</a> vas a aprender a recuperar, filtrar y ordenar la información.</p>
 
             <!-- Navegación entre artículos -->
             <div style="display: flex; justify-content: space-between; margin-top: 3rem;">

@@ -3,13 +3,56 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Capítulo 3: ¿Qué es T-SQL?</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Capítulo 3: ¿Qué es T-SQL? | Podcast BDD Fácil</title>
+    <meta name="description" content="Resumen y apuntes del episodio 3 del podcast de BDD Fácil: qué es T-SQL, sus extensiones sobre SQL estándar, lógica procedimental, manejo de errores y transacciones seguras.">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Capítulo 3: ¿Qué es T-SQL? | Podcast BDD Fácil">
+    <meta property="og:description" content="Apuntes del episodio sobre Transact-SQL: variables, condicionales, procedimientos, disparadores y control de transacciones en SQL Server.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bdd-facil.netlify.app/seccion-podcast/que-es-tsql.html">
+    <meta property="og:site_name" content="BDD Fácil">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Capítulo 3: ¿Qué es T-SQL? | Podcast BDD Fácil">
+    <meta name="twitter:description" content="Resumen del episodio sobre T-SQL: lógica procedimental, TRY...CATCH y transacciones en SQL Server.">
+
+    <link rel="canonical" href="https://bdd-facil.netlify.app/seccion-podcast/que-es-tsql.html">
+    <link rel="icon" type="image/png" href="../imagenes/logo.png">
     <link rel="stylesheet" href="../css/stylepodcast.css">
-    <script src="../podcast-js/podcast-capitulo-3.js" defer></script>
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1323641111499660"
-         crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "PodcastEpisode",
+        "name": "Capítulo 3: ¿Qué es T-SQL?",
+        "description": "Episodio del podcast de BDD Fácil sobre qué es T-SQL, las extensiones de SQL Server al SQL estándar, la lógica procedimental, el manejo de errores y las transacciones seguras.",
+        "inLanguage": "es",
+        "url": "https://bdd-facil.netlify.app/seccion-podcast/que-es-tsql.html",
+        "publisher": {
+            "@type": "Organization",
+            "name": "BDD Fácil"
+        }
+    }
+    </script>
+
+    <!-- Consentimiento previo a AdSense -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+    </script>
+    <script defer src="/cookies/index.js"></script>
 </head>
 
 <body>
@@ -34,47 +77,74 @@
             Aprendé qué es T-SQL, las extensiones que agrega SQL Server al lenguaje SQL y cómo permite crear lógica procedimental, transacciones seguras y automatización dentro de la base de datos.
         </p>
 
-        <div class="player">
-
-            <button id="playBtn">
-                ▶
-            </button>
-
-            <input
-                    type="range"
-                    id="progress"
-                    value="0"
-            >
-
-            <span id="time">
-                00:00
-            </span>
-
+        <div class="podcast-info" role="status" style="background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.4);border-radius:18px;padding:20px;margin-bottom:25px;color:#e2e8f0;line-height:1.8;">
+            El audio de este episodio no está disponible en este momento. Mientras tanto, podés leer la <a href="../articulos/base-de-datos-relacionales/que-es-tsql.html" style="color:#06b6d4;font-weight:600;">guía completa sobre T-SQL</a>.
         </div>
-
-        <audio id="audio">
-            <source
-                    src="T-SQL_lógica_procedimental_y_transacciones_seguras.mp3"
-                    type="audio/mp4">
-        </audio>
 
         <div class="podcast-info">
             🎙️ Podcast educativo de BDD Fácil
         </div>
 
         <div class="podcast-meta">
-            <div class="podcast-meta">
-                ⏱ Duración: 20 min
-                • 🎓 Nivel: Intermedio
-                • ⚙️ Tema: T-SQL
-
-            </div>
+            🎓 Nivel: Intermedio • ⚙️ Tema: T-SQL • 📚 Resumen con apuntes
         </div>
+
+        <section aria-labelledby="resumen-tsql">
+            <h2 id="resumen-tsql" style="color:#f1f5f9;font-size:1.5rem;margin:28px 0 12px;">
+                Resumen del episodio
+            </h2>
+            <p style="line-height:1.8;margin-bottom:14px;">
+                En el tercer capítulo explicamos Transact-SQL, o T-SQL: la extensión que Microsoft creó sobre el SQL estándar para trabajar con SQL Server. Mantiene las consultas de siempre y les suma herramientas de programación, como variables, condiciones, bucles y manejo de errores. La pregunta que guía el episodio es cuándo conviene llevar esa lógica dentro de la propia base de datos.
+            </p>
+            <p style="line-height:1.8;margin-bottom:14px;">
+                La respuesta pasa por centralizar reglas de negocio, automatizar tareas repetitivas y proteger operaciones que no pueden quedar a medias. Vimos que SQL estándar funciona como idioma base compartido por distintos motores, mientras que T-SQL es la variante propia de SQL Server. Por eso una consulta simple se parece en todos lados, pero un procedimiento con <code>TRY...CATCH</code> ya depende del proveedor.
+            </p>
+        </section>
+
+        <section aria-labelledby="claves-tsql">
+            <h2 id="claves-tsql" style="color:#f1f5f9;font-size:1.5rem;margin:28px 0 12px;">
+                Puntos clave
+            </h2>
+            <ul style="line-height:1.8;margin:0 0 14px 22px;">
+                <li style="margin-bottom:8px;">Las sentencias se agrupan en DDL (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>), DML (<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>), DCL (<code>GRANT</code>, <code>REVOKE</code>) y TCL (<code>BEGIN TRANSACTION</code>, <code>COMMIT</code>, <code>ROLLBACK</code>).</li>
+                <li style="margin-bottom:8px;">Con <code>DECLARE</code> y <code>SET</code> aparecen las variables; con <code>IF...ELSE</code>, <code>WHILE</code> y <code>CASE</code> aparece la lógica condicional.</li>
+                <li style="margin-bottom:8px;"><code>TRY...CATCH</code> permite capturar fallos y mostrar el mensaje con <code>ERROR_MESSAGE()</code> en lugar de dejar la operación a la suerte.</li>
+                <li style="margin-bottom:8px;">Un procedimiento almacenado recibe parámetros y guarda una consulta reutilizable; un disparador se ejecuta solo ante eventos como un <code>AFTER UPDATE</code>.</li>
+                <li style="margin-bottom:8px;">Las transacciones confirman todos los cambios con <code>COMMIT</code> o los deshacen con <code>ROLLBACK</code> si algo falla.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="ejemplos-tsql">
+            <h2 id="ejemplos-tsql" style="color:#f1f5f9;font-size:1.5rem;margin:28px 0 12px;">
+                Ejemplo concreto
+            </h2>
+            <pre style="background:#020617;border:1px solid rgba(139,92,246,.25);border-radius:12px;padding:16px;overflow-x:auto;margin-bottom:14px;"><code>BEGIN TRY
+    BEGIN TRANSACTION;
+    UPDATE Productos SET precio = precio * 1.10;
+    COMMIT;
+END TRY
+BEGIN CATCH
+    ROLLBACK;
+    PRINT 'Error: ' + ERROR_MESSAGE();
+END CATCH;</code></pre>
+            <p style="line-height:1.8;margin-bottom:14px;">
+                Acá se juntan dos ideas del episodio: el aumento del 10 % se aplica dentro de una transacción y solo se confirma si no hay errores. Si falla, <code>ROLLBACK</code> devuelve los precios a su estado anterior y <code>PRINT</code> muestra qué pasó. Es la diferencia entre ejecutar una sentencia y garantizar que el resultado sea consistente.
+            </p>
+        </section>
+
+        <section aria-labelledby="seguir-tsql">
+            <h2 id="seguir-tsql" style="color:#f1f5f9;font-size:1.5rem;margin:28px 0 12px;">
+                Después del episodio
+            </h2>
+            <p style="line-height:1.8;margin-bottom:14px;">
+                Estos apuntes no son una transcripción del audio: son un resumen para repasar los conceptos. La <a href="../articulos/base-de-datos-relacionales/que-es-tsql.html" style="color:#06b6d4;font-weight:600;">guía completa de T-SQL</a> trae cada bloque explicado paso a paso. Para ver el motor sobre el que trabaja T-SQL, leé <a href="../articulos/base-de-datos-relacionales/sql-server.html" style="color:#06b6d4;font-weight:600;">SQL Server</a>, y para poner a prueba las consultas probá los <a href="../articulos/base-de-datos-relacionales/ejercicios/ejercicios-consultas.html" style="color:#06b6d4;font-weight:600;">ejercicios de consultas</a> o los <a href="../articulos/base-de-datos-relacionales/ejercicios/ejercicios-fundamentos.html" style="color:#06b6d4;font-weight:600;">ejercicios de fundamentos</a>.
+            </p>
+        </section>
 
         <div class="podcast-actions">
             <a href="../articulos/base-de-datos-relacionales/que-es-tsql.html"
                class="podcast-btn">
-                📚 Ver artículo relacionado
+                📚 Ver artículo completo: ¿Qué es T-SQL?
             </a>
         </div>
 

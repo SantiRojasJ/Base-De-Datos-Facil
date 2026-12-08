@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO Básico -->
-    <title>TRUNCATE TABLE: Vaciar Tablas en SQL | BDD Facil</title>
+    <title>TRUNCATE TABLE: Vaciar Tablas en SQL | BDD Fácil</title>
     <meta name="description" content="Aprende a usar el comando TRUNCATE TABLE en SQL para eliminar todos los registros de una tabla de forma rápida y eficiente.">
     <meta name="keywords" content="TRUNCATE TABLE, SQL, vaciar tabla, DDL, eliminar registros, diferencia DELETE TRUNCATE">
-    <meta name="author" content="BDD Facil">
+    <meta name="author" content="BDD Fácil">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph -->
@@ -16,7 +16,7 @@
     <meta property="og:description" content="Aprende a usar el comando TRUNCATE TABLE en SQL para eliminar todos los registros de una tabla de forma rápida y eficiente.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://bdd-facil.netlify.app/articulos/base-de-datos-relacionales/ddl/truncate-table.html">
-    <meta property="og:site_name" content="BDD Facil">
+    <meta property="og:site_name" content="BDD Fácil">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary">
@@ -25,7 +25,7 @@
 
     <!-- Article Meta -->
     <meta property="article:published_time" content="2026-07-28">
-    <meta property="article:author" content="BDD Facil">
+    <meta property="article:author" content="BDD Fácil">
     <meta property="article:section" content="DDL">
 
     <!-- Canonical URL -->
@@ -46,11 +46,11 @@
         "description": "Aprende a usar el comando TRUNCATE TABLE en SQL para eliminar todos los registros de una tabla de forma rápida y eficiente.",
         "author": {
             "@type": "Organization",
-            "name": "BDD Facil"
+            "name": "BDD Fácil"
         },
         "publisher": {
             "@type": "Organization",
-            "name": "BDD Facil"
+            "name": "BDD Fácil"
         },
         "datePublished": "2026-07-28",
         "inLanguage": "es",
@@ -60,9 +60,19 @@
         }
     }
     </script>
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1323641111499660"
-         crossorigin="anonymous"></script>
+    <!-- Consentimiento previo a AdSense -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+    </script>
+    <script defer src="/cookies/index.js"></script>
 </head>
 <body>
 
@@ -74,7 +84,7 @@
         <ol style="list-style: none; display: flex; gap: 0.5rem; padding: 0;">
             <li><a href="../../../index.html" style="color: #06b6d4; text-decoration: none;">Inicio</a></li>
             <li><span style="color: #64748b;">/</span></li>
-            <li><a href="../../sentencias-ddl-tipos-datos.html" style="color: #06b6d4; text-decoration: none;">DDL</a></li>
+            <li><a href="../sentencias-ddl-tipos-datos.html" style="color: #06b6d4; text-decoration: none;">DDL</a></li>
             <li><span style="color: #64748b;">/</span></li>
             <li aria-current="page" style="color: #94a3b8;">TRUNCATE TABLE</li>
         </ol>
@@ -109,40 +119,280 @@
             </section>
 
             <h2 id="introduccion">Introducción</h2>
-            <!-- Contenido pendiente -->
+            <p><code>TRUNCATE TABLE</code> vacía una tabla completa: elimina todas sus filas de una vez y conserva la estructura, es decir, las columnas, los tipos de datos, las restricciones y los índices. Lo usás cuando querés descartar todo el contenido y volver a cargarlo desde cero, por ejemplo en una tabla de importación temporal.</p>
+
+            <p>No sirve para borrar algunos registros: no admite condición <code>WHERE</code>. Tampoco elimina la tabla como objeto de la base de datos; eso hace <code>DROP TABLE</code>, que podés repasar en <a href="drop-table.html" style="color: #06b6d4; text-decoration: none;">DROP TABLE</a>. Si necesitás quitar un alumno puntual, la herramienta correcta es <a href="../dml/delete.html" style="color: #06b6d4; text-decoration: none;">DELETE</a>.</p>
+
+            <p>En este sitio agrupamos <code>TRUNCATE TABLE</code> dentro de DDL porque actúa sobre el almacenamiento de la tabla, aunque no la borre. En PostgreSQL existe una sentencia equivalente con el mismo nombre; acá nos centramos en SQL Server y T-SQL.</p>
 
             <h2 id="que-aprenderas">¿Qué aprenderás?</h2>
-            <!-- Contenido pendiente -->
+            <p>En este artículo vas a aprender:</p>
+
+            <ul>
+                <li>Qué hace exactamente <code>TRUNCATE TABLE</code>.</li>
+                <li>Cuándo conviene usarlo y cuándo no.</li>
+                <li>Su sintaxis en SQL Server, indicando el esquema <code>dbo.</code>.</li>
+                <li>Por qué no admite <code>WHERE</code>.</li>
+                <li>Qué pasa con una columna <code>IDENTITY</code> después de vaciar la tabla.</li>
+                <li>Cómo se diferencia de <code>DELETE</code> y de <code>DROP TABLE</code>.</li>
+                <li>Qué restricciones pueden impedir la operación, especialmente las claves foráneas.</li>
+                <li>Cómo vaciar una tabla de trabajo y volver a cargarla con datos válidos.</li>
+                <li>Errores típicos y buenas prácticas para no perder información.</li>
+            </ul>
 
             <h2 id="sintaxis">Sintaxis</h2>
-            <!-- Contenido pendiente -->
+            <p>La forma básica en SQL Server es:</p>
+
+            <pre><code>TRUNCATE TABLE dbo.AlumnosStaging;</code></pre>
+
+            <p>Si trabajás en SQL Server Management Studio, podés separar lotes con <code>GO</code>:</p>
+
+            <pre><code>TRUNCATE TABLE dbo.AlumnosStaging;
+GO</code></pre>
+
+            <p>La sentencia no lleva una lista de columnas ni una condición: siempre actúa sobre la tabla completa. El prefijo <code>dbo.</code> indica el esquema donde vive la tabla, algo habitual cuando trabajás con bases propias de SQL Server.</p>
 
             <h2 id="explicacion">Explicación</h2>
-            <!-- Contenido pendiente -->
+            <p>Vamos a analizar la sentencia parte por parte:</p>
+
+            <ul>
+                <li><code>TRUNCATE</code> indica que se van a descartar todos los registros de la tabla.</li>
+                <li><code>TABLE</code> aclara que el objeto afectado es una tabla.</li>
+                <li><code>dbo.AlumnosStaging</code> es el nombre completo: esquema <code>dbo</code> y tabla <code>AlumnosStaging</code>.</li>
+                <li><code>;</code> cierra la sentencia.</li>
+            </ul>
+
+            <h3>Qué conserva y qué descarta</h3>
+            <p>Después de ejecutar <code>TRUNCATE TABLE</code>, la tabla sigue existiendo y podés volver a insertar filas. Se descartan solamente los datos. Se mantienen, entre otros:</p>
+
+            <ul>
+                <li>la definición de las columnas y sus tipos;</li>
+                <li>las claves primarias y foráneas;</li>
+                <li>los índices;</li>
+                <li>los permisos asignados a la tabla.</li>
+            </ul>
+
+            <p>En SQL Server, además, <strong>se reinicia el contador de una columna <code>IDENTITY</code></strong>. Si la última fila tenía el valor 3, la próxima inserción puede empezar desde 1. Ese detalle depende del motor: acá hablamos de T-SQL.</p>
+
+            <h3>Por qué no acepta WHERE</h3>
+            <p><code>TRUNCATE TABLE</code> está pensado para liberar páginas de datos completas, no para revisar fila por fila. Por eso no podés escribir una condición como “los alumnos de tal carrera”. Para ese caso, usá <code>DELETE FROM ... WHERE ...</code>.</p>
+
+            <p>Tampoco dispara los <em>triggers</em> de <code>DELETE</code>. Si tu aplicación depende de esos disparadores para auditar o registrar bajas, elegí <code>DELETE</code>.</p>
+
+            <h3>Comparación rápida</h3>
+            <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                <thead>
+                <tr style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: white;">
+                    <th style="padding: 0.75rem; text-align: left; border: 1px solid rgba(255,255,255,0.2);">Sentencia</th>
+                    <th style="padding: 0.75rem; text-align: left; border: 1px solid rgba(255,255,255,0.2);">Qué quita</th>
+                    <th style="padding: 0.75rem; text-align: left; border: 1px solid rgba(255,255,255,0.2);">Conserva la tabla</th>
+                    <th style="padding: 0.75rem; text-align: left; border: 1px solid rgba(255,255,255,0.2);">Admite WHERE</th>
+                    <th style="padding: 0.75rem; text-align: left; border: 1px solid rgba(255,255,255,0.2);">IDENTITY en SQL Server</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr style="background: rgba(139, 92, 246, 0.05);">
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);"><code>DELETE</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Filas elegidas</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Sí</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Sí</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">No lo reinicia</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);"><code>TRUNCATE TABLE</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Todas las filas</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Sí</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">No</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Lo reinicia</td>
+                </tr>
+                <tr style="background: rgba(139, 92, 246, 0.05);">
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);"><code>DROP TABLE</code></td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Tabla completa</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);"><strong>No</strong></td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">No</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">No aplica</td>
+                </tr>
+                </tbody>
+            </table>
 
             <h2 id="ejemplo-practico">Ejemplo práctico</h2>
-            <!-- Contenido pendiente -->
+            <p>Vamos a preparar una tabla de trabajo para una universidad, cargar tres filas, vaciarla y comprobar qué quedó.</p>
+
+            <h3>Paso 1: crear la tabla de etapa</h3>
+            <pre><code>CREATE TABLE dbo.AlumnosStaging (
+    id_alumno INT IDENTITY(1,1) PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    fecha_carga DATETIME NOT NULL DEFAULT GETDATE()
+);
+GO</code></pre>
+
+            <p><code>IDENTITY(1,1)</code> genera los números de alumno y <code>GETDATE()</code> entrega la fecha y hora actuales si no las indicamos.</p>
+
+            <h3>Paso 2: insertar datos temporales</h3>
+            <pre><code>INSERT INTO dbo.AlumnosStaging (nombre)
+VALUES
+    ('Ana López'),
+    ('Bruno Díaz'),
+    ('Carla Pérez');</code></pre>
+
+            <h3>Paso 3: comprobar el contenido inicial</h3>
+            <pre><code>SELECT COUNT(*) AS Cantidad
+FROM dbo.AlumnosStaging;</code></pre>
+
+            <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                <thead>
+                <tr style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: white;">
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">Cantidad</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr style="background: rgba(139, 92, 246, 0.05);">
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">3</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h3>Paso 4: vaciar la tabla</h3>
+            <pre><code>TRUNCATE TABLE dbo.AlumnosStaging;</code></pre>
+
+            <h3>Paso 5: volver a contar</h3>
+            <pre><code>SELECT COUNT(*) AS Cantidad
+FROM dbo.AlumnosStaging;</code></pre>
+
+            <p>Resultado esperado:</p>
+            <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                <thead>
+                <tr style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: white;">
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">Cantidad</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr style="background: rgba(139, 92, 246, 0.05);">
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">0</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h3>Paso 6: cargar una fila nueva</h3>
+            <pre><code>INSERT INTO dbo.AlumnosStaging (nombre)
+VALUES ('Diego Torres');
+
+SELECT id_alumno, nombre
+FROM dbo.AlumnosStaging;</code></pre>
+
+            <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                <thead>
+                <tr style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: white;">
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">id_alumno</th>
+                    <th style="padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2);">nombre</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr style="background: rgba(139, 92, 246, 0.05);">
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">1</td>
+                    <td style="padding: 0.75rem; border: 1px solid rgba(139, 92, 246, 0.2);">Diego Torres</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <p>Que aparezca otra vez <code>id_alumno = 1</code> confirma el reinicio del <code>IDENTITY</code> en SQL Server.</p>
 
             <h2 id="caso-real">Caso real</h2>
-            <!-- Contenido pendiente -->
+            <p>Una universidad recibe cada noche un archivo con inscripciones provisorias. Primero carga ese archivo en <code>dbo.AlumnosStaging</code>, valida los nombres y las carreras, y recién después mueve las filas correctas a la tabla definitiva <code>dbo.Alumnos</code>.</p>
+
+            <p>Al día siguiente, antes de importar el archivo nuevo, ejecuta:</p>
+
+            <pre><code>TRUNCATE TABLE dbo.AlumnosStaging;</code></pre>
+
+            <p>Así evita mezclar la carga vieja con la nueva. La tabla definitiva no se toca: <code>TRUNCATE TABLE</code> solo afectó a la tabla de etapa. Este patrón es muy común en procesos de carga, siempre que la tabla no tenga relaciones que bloqueen la operación.</p>
 
             <h2 id="buenas-practicas">Buenas prácticas</h2>
-            <!-- Contenido pendiente -->
+            <ul>
+                <li><strong>Usalo para tablas de trabajo:</strong> staging, importaciones y cache son buenos candidatos.</li>
+                <li><strong>Confirmá que quieras borrar todo:</strong> no hay forma de limitar la sentencia con <code>WHERE</code>.</li>
+                <li><strong>Revisá las claves foráneas:</strong> si otra tabla referencia a esta, SQL Server puede rechazar el <code>TRUNCATE</code>.</li>
+                <li><strong>Escribí el esquema:</strong> <code>dbo.AlumnosStaging</code> evita ambigüedades cuando hay varios esquemas.</li>
+                <li><strong>Pensá en los disparadores:</strong> si necesitás auditar cada baja, usá <code>DELETE</code> en lugar de <code>TRUNCATE</code>.</li>
+                <li><strong>Verificá el resultado:</strong> después de vaciar, consultá <code>COUNT(*)</code> para confirmar lo que pasó.</li>
+                <li><strong>No lo reemplaces por <code>DROP</code> sin analizar:</strong> <code>DROP</code> elimina también la estructura.</li>
+            </ul>
 
             <h2 id="errores-comunes">Errores comunes</h2>
-            <!-- Contenido pendiente -->
+            <ul>
+                <li><strong>Error:</strong> querer filtrar con <code>WHERE</code>. <strong>Solución:</strong> usá <code>DELETE FROM dbo.AlumnosStaging WHERE ...</code> si solo van a salir algunas filas.</li>
+                <li><strong>Error:</strong> creer que la tabla desaparece. <strong>Solución:</strong> recordá que <code>TRUNCATE</code> conserva la estructura; quien la elimina es <code>DROP TABLE</code>.</li>
+                <li><strong>Error:</strong> esperar que se disparen triggers de baja. <strong>Solución:</strong> si hay auditoría basada en triggers, elegí <code>DELETE</code>.</li>
+                <li><strong>Error:</strong> recibir un error de clave foránea. <strong>Solución:</strong> revisá las tablas hijas y decidí si corresponde borrar primero con <code>DELETE</code> o cambiar el diseño.</li>
+                <li><strong>Error:</strong> suponer que <code>DELETE</code> reinicia el <code>IDENTITY</code> igual que <code>TRUNCATE</code>. <strong>Solución:</strong> no dependas de ese comportamiento; si necesitás numerar desde cero, planificá la carga.</li>
+                <li><strong>Error:</strong> ejecutar la sentencia sobre la tabla equivocada por no indicar el esquema. <strong>Solución:</strong> escribí siempre <code>dbo.</code> cuando corresponda.</li>
+            </ul>
 
             <h2 id="ejercicios">Ejercicios propuestos</h2>
-            <!-- Contenido pendiente -->
+
+            <h3>Ejercicio 1 — Vaciar una tabla de materias</h3>
+            <p>Creá <code>dbo.MateriasStaging</code> con <code>id_materia INT IDENTITY(1,1)</code>, <code>nombre_materia VARCHAR(100)</code> y <code>id_carrera INT NOT NULL</code>. Insertá dos filas, vaciala con <code>TRUNCATE TABLE</code> y verificá el conteo.</p>
+
+            <details style="margin-bottom: 1rem;">
+                <summary style="cursor: pointer; font-weight: 600;">Solución del ejercicio 1</summary>
+                <pre><code>CREATE TABLE dbo.MateriasStaging (
+    id_materia INT IDENTITY(1,1) PRIMARY KEY,
+    nombre_materia VARCHAR(100) NOT NULL,
+    id_carrera INT NOT NULL
+);
+GO
+
+INSERT INTO dbo.MateriasStaging (nombre_materia, id_carrera)
+VALUES
+    ('Programación I', 1),
+    ('Bases de Datos', 1);
+
+TRUNCATE TABLE dbo.MateriasStaging;
+
+SELECT COUNT(*) AS Cantidad
+FROM dbo.MateriasStaging;</code></pre>
+                <p>El resultado de <code>Cantidad</code> es 0.</p>
+            </details>
+
+            <h3>Ejercicio 2 — Elegir la sentencia correcta</h3>
+            <p>Tenés una tabla <code>dbo.Materias</code> con muchas filas. Escribí una sentencia para borrar solamente la materia <code>id_materia = 12</code> y otra para vaciar por completo <code>dbo.MateriasStaging</code>.</p>
+
+            <details style="margin-bottom: 1rem;">
+                <summary style="cursor: pointer; font-weight: 600;">Solución del ejercicio 2</summary>
+                <pre><code>DELETE FROM dbo.Materias
+WHERE id_materia = 12;
+
+TRUNCATE TABLE dbo.MateriasStaging;</code></pre>
+            </details>
+
+            <h3>Ejercicio 3 — Predecir el identificador</h3>
+            <p>Después de insertar tres filas en <code>dbo.AlumnosStaging</code>, ejecutás <code>TRUNCATE TABLE</code> y insertás una sola fila nueva. ¿Qué valor tendrá <code>id_alumno</code> en SQL Server?</p>
+
+            <details style="margin-bottom: 1rem;">
+                <summary style="cursor: pointer; font-weight: 600;">Solución del ejercicio 3</summary>
+                <p>Volverá a ser 1, porque <code>TRUNCATE TABLE</code> reinicia el contador <code>IDENTITY</code> en SQL Server.</p>
+            </details>
 
             <h2 id="podcast">Podcast relacionado</h2>
-            <!-- Contenido pendiente -->
+            <p>Todavía no hay un episodio específico sobre <code>TRUNCATE TABLE</code>. Para repasar el entorno donde se usa esta sentencia, podés escuchar el podcast real sobre T-SQL de BDD Fácil.</p>
+
+            <p><a href="../../../seccion-podcast/que-es-tsql.html" style="color: #06b6d4; text-decoration: none;">→ Ir al podcast de T-SQL</a></p>
+
+            <p>Después conviene volver a <a href="drop-table.html" style="color: #06b6d4; text-decoration: none;">DROP TABLE</a> y a <a href="../dml/delete.html" style="color: #06b6d4; text-decoration: none;">DELETE</a> para comparar las tres formas de “quitar datos”.</p>
 
             <h2 id="resumen">Resumen</h2>
-            <!-- Contenido pendiente -->
+            <ul>
+                <li><code>TRUNCATE TABLE</code> elimina todas las filas de una tabla sin borrar su estructura.</li>
+                <li>No admite <code>WHERE</code>: siempre actúa sobre la tabla completa.</li>
+                <li>En SQL Server reinicia el contador de una columna <code>IDENTITY</code>.</li>
+                <li>Es más eficiente que <code>DELETE</code> para vaciar tablas grandes, pero no dispara triggers de <code>DELETE</code>.</li>
+                <li>Las claves foráneas pueden impedir la operación.</li>
+                <li>Para borrar filas puntuales usá <code>DELETE</code>; para eliminar la tabla usá <code>DROP TABLE</code>.</li>
+            </ul>
+
+            <pre><code>TRUNCATE TABLE dbo.AlumnosStaging;</code></pre>
 
             <h2 id="articulo-siguiente">Artículo siguiente</h2>
-            <!-- Contenido pendiente -->
+            <p>Una vez que la tabla quedó limpia, el paso natural es cargar datos nuevos. En el siguiente artículo vas a aprender a hacerlo con <a href="../dml/insert.html" style="color: #06b6d4; text-decoration: none;">INSERT</a>.</p>
 
             <!-- Navegación entre artículos -->
             <div style="display: flex; justify-content: space-between; margin-top: 3rem;">

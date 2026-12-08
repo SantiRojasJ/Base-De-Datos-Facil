@@ -5,25 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>BDD Fácil | Bienvenido - Aprende Bases de Datos SQL y NoSQL</title>
+    <title>BDD Fácil | Por dónde empezar con SQL y bases de datos</title>
     <meta name="description"
-          content="Bienvenido a BDD Fácil. Aprende bases de datos relacionales y no relacionales desde cero con tutoriales gratuitos de SQL, SQL Server, MongoDB, Redis y más.">
-    <meta name="robots" content="index,follow">
+          content="Guía de inicio de BDD Fácil: descubrí qué es SQL, practicá los ejercicios de fundamentos y consultas y probá el editor SQL online en el navegador.">
+    <meta name="robots" content="noindex, follow">
     <meta name="author" content="BDD Fácil">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://bdd-facil.netlify.app/bienvenida.html">
-    <meta property="og:title" content="BDD Fácil - Bienvenido">
+    <meta property="og:title" content="BDD Fácil - Por dónde empezar">
     <meta property="og:description"
-          content="Aprende bases de datos SQL y NoSQL desde cero. Tutoriales gratuitos, ejemplos prácticos y ejercicios resueltos.">
+          content="Guía de inicio: qué es SQL, ejercicios de fundamentos y consultas, y editor SQL online.">
     <meta property="og:site_name" content="BDD Fácil">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="BDD Fácil - Bienvenido">
+    <meta name="twitter:title" content="BDD Fácil - Por dónde empezar">
     <meta name="twitter:description"
-          content="Aprende bases de datos SQL y NoSQL desde cero. Tutoriales gratuitos y prácticos.">
+          content="Guía de inicio con ejercicios prácticos y editor SQL online.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://bdd-facil.netlify.app/bienvenida.html">
@@ -44,9 +44,9 @@
             color: #e2e8f0;
             min-height: 100vh;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
-            overflow: hidden;
+            overflow-x: hidden;
             position: relative;
         }
 
@@ -331,6 +331,44 @@
             100% { bottom: 110vh; opacity: 0; }
         }
 
+        /* Guía de inicio */
+        .start-section {
+            margin-top: 3rem;
+            padding: 1.75rem;
+            background: rgba(139, 92, 246, 0.08);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            border-radius: 16px;
+            text-align: left;
+        }
+
+        .start-section h2 {
+            font-size: 1.25rem;
+            color: #e2e8f0;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .start-section ul {
+            list-style: none;
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .start-section li {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .start-section a {
+            color: #c4b5fd;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .start-section a:hover {
+            text-decoration: underline;
+        }
+
         /* Responsive */
         @media (max-width: 640px) {
             .brand { font-size: 2rem; }
@@ -341,9 +379,19 @@
             .feature-pill { font-size: 0.78rem; padding: 0.4rem 1rem; }
         }
     </style>
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1323641111499660"
-         crossorigin="anonymous"></script>
+    <!-- Consentimiento previo a AdSense -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+    </script>
+    <script defer src="/cookies/index.js"></script>
 </head>
 
 <body>
@@ -373,7 +421,7 @@
         <div class="welcome-icon">📀</div>
 
         <h1 class="brand">
-            <span class="base">Base</span><span class="de">De</span><span class="datos">Datos</span><span class="facil">Facil</span>
+            <span class="base">BDD</span><span class="facil"> Fácil</span>
         </h1>
 
         <p class="tagline">APRENDE &bull; PRACTICA &bull; DOMINA</p>
@@ -400,6 +448,15 @@
                 <span class="cta-arrow">→</span>
             </a>
         </div>
+
+        <section class="start-section" aria-labelledby="empezar-titulo">
+            <h2 id="empezar-titulo">¿Por dónde empezar?</h2>
+            <ul>
+                <li>1. Conocé los conceptos básicos en <a href="articulos/base-de-datos-relacionales/que-es-sql.html">¿Qué es SQL?</a>.</li>
+                <li>2. Practicá con los <a href="articulos/base-de-datos-relacionales/ejercicios/ejercicios-fundamentos.html">ejercicios de fundamentos</a>.</li>
+                <li>3. Avanzá con los <a href="articulos/base-de-datos-relacionales/ejercicios/ejercicios-consultas.html">ejercicios de consultas</a> y usá el <a href="articulos/base-de-datos-relacionales/ejercicios/ejercicios-consultas.html#sql-lab">editor SQL online</a>.</li>
+            </ul>
+        </section>
 
         <p class="sub-text">
             Gratis, sin registro, sin spam. Solo puro conocimiento.

@@ -3,12 +3,56 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Capítulo 1: ¿Qué es SQL?</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Capítulo 1: ¿Qué es SQL? | Podcast BDD Fácil</title>
+    <meta name="description" content="Resumen y apuntes del episodio 1 del podcast de BDD Fácil: qué es SQL, para qué sirve y cómo se usa para crear, consultar y administrar bases de datos relacionales.">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Capítulo 1: ¿Qué es SQL? | Podcast BDD Fácil">
+    <meta property="og:description" content="Escuchá el episodio o leé los apuntes sobre SQL: el lenguaje estándar para crear, consultar y administrar bases de datos relacionales.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bdd-facil.netlify.app/seccion-podcast/que-es-sql.html">
+    <meta property="og:site_name" content="BDD Fácil">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Capítulo 1: ¿Qué es SQL? | Podcast BDD Fácil">
+    <meta name="twitter:description" content="Resumen en audio y apuntes sobre qué es SQL y cómo se aplica en bases de datos relacionales.">
+
+    <link rel="canonical" href="https://bdd-facil.netlify.app/seccion-podcast/que-es-sql.html">
+    <link rel="icon" type="image/png" href="../imagenes/logo.png">
     <link rel="stylesheet" href="../css/stylepodcast.css">
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1323641111499660"
-         crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "PodcastEpisode",
+        "name": "Capítulo 1: ¿Qué es SQL?",
+        "description": "Episodio del podcast de BDD Fácil que explica qué es SQL, para qué sirve y cómo se usa para crear, consultar y administrar bases de datos relacionales.",
+        "inLanguage": "es",
+        "url": "https://bdd-facil.netlify.app/seccion-podcast/que-es-sql.html",
+        "publisher": {
+            "@type": "Organization",
+            "name": "BDD Fácil"
+        }
+    }
+    </script>
+
+    <!-- Consentimiento previo a AdSense -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+    </script>
+    <script defer src="/cookies/index.js"></script>
 </head>
 
 <body>
@@ -44,13 +88,63 @@
         </div>
 
         <div class="podcast-meta">
-            ⏱ Duración: 21 min • 🎓 Nivel: Inicial • 📚 Tema: SQL
+            🎓 Nivel: Inicial • 📚 Tema: SQL • 🎧 Episodio disponible en Spotify
         </div>
+
+        <section aria-labelledby="resumen-sql">
+            <h2 id="resumen-sql" style="color:#f1f5f9;font-size:1.5rem;margin:28px 0 12px;">
+                Resumen del episodio
+            </h2>
+            <p style="line-height:1.8;margin-bottom:14px;">
+                En este primer capítulo hablamos de SQL, siglas de <em>Structured Query Language</em>, el lenguaje con el que damos instrucciones a una base de datos relacional. No es un programa ni un motor: es el idioma que usamos para pedirle al motor lo que queremos que haga. La idea central es que podemos describir un resultado sin explicar paso a paso cómo obtenerlo: escribimos qué datos nos interesan y el sistema se encarga de resolverlo.
+            </p>
+            <p style="line-height:1.8;margin-bottom:14px;">
+                También repasamos por qué SQL se convirtió en un estándar reconocido por ISO y ANSI, y por qué eso importa en la práctica: lo aprendido en un motor sirve en otros, con adaptaciones propias de cada proveedor. Lo ejemplificamos con una tabla de Clientes: una alta, una búsqueda con filtro y una actualización. Así se nota la diferencia entre definir estructuras, cargar datos, consultarlos y modificarlos.
+            </p>
+        </section>
+
+        <section aria-labelledby="claves-sql">
+            <h2 id="claves-sql" style="color:#f1f5f9;font-size:1.5rem;margin:28px 0 12px;">
+                Puntos clave
+            </h2>
+            <ul style="line-height:1.8;margin:0 0 14px 22px;">
+                <li style="margin-bottom:8px;">SQL se apoya en el modelo relacional: la información se organiza en tablas que se conectan mediante claves.</li>
+                <li style="margin-bottom:8px;">Permite crear y modificar estructuras, insertar registros, consultarlos, actualizarlos y borrarlos, además de gestionar permisos y transacciones.</li>
+                <li style="margin-bottom:8px;">Es un estándar, pero cada sistema (SQL Server, PostgreSQL u Oracle) añade sus propias extensiones.</li>
+                <li style="margin-bottom:8px;">Su sintaxis se parece al inglés: <code>SELECT ... FROM ... WHERE ...</code> se lee casi como una frase.</li>
+                <li style="margin-bottom:8px;">Trabaja en modelo cliente/servidor, así que varias personas pueden consultar los mismos datos al mismo tiempo a través de una red.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="ejemplos-sql">
+            <h2 id="ejemplos-sql" style="color:#f1f5f9;font-size:1.5rem;margin:28px 0 12px;">
+                Ejemplos que repasamos
+            </h2>
+            <pre style="background:#020617;border:1px solid rgba(139,92,246,.25);border-radius:12px;padding:16px;overflow-x:auto;margin-bottom:14px;"><code>CREATE TABLE Clientes (
+    id INT PRIMARY KEY,
+    nombre VARCHAR(100),
+    email VARCHAR(100)
+);
+
+SELECT nombre, email FROM Clientes WHERE nombre = 'Ana';</code></pre>
+            <p style="line-height:1.8;margin-bottom:14px;">
+                La primera instrucción define la estructura: una tabla con una clave primaria y dos columnas de texto. La segunda ya trabaja sobre los datos y devuelve solo las filas cuyo nombre coincide con el filtro. Con <code>INSERT</code> cargaríamos registros, con <code>UPDATE</code> los modificaríamos y con <code>DELETE</code> los quitaríamos. Si recién empezás, conviene probarlas en ese orden: crear la tabla, cargar filas, consultarlas y recién después animarse con las modificaciones, siempre con un <code>WHERE</code> claro para no afectar más registros de lo debido.
+            </p>
+        </section>
+
+        <section aria-labelledby="seguir-sql">
+            <h2 id="seguir-sql" style="color:#f1f5f9;font-size:1.5rem;margin:28px 0 12px;">
+                Después del episodio
+            </h2>
+            <p style="line-height:1.8;margin-bottom:14px;">
+                Estos apuntes son un resumen para acompañar la escucha, no una copia del artículo: la <a href="../articulos/base-de-datos-relacionales/que-es-sql.html" style="color:#06b6d4;font-weight:600;">guía completa de ¿Qué es SQL?</a> desarrolla cada punto con más ejemplos. Para fijar los conceptos, probá los <a href="../articulos/base-de-datos-relacionales/ejercicios/ejercicios-fundamentos.html" style="color:#06b6d4;font-weight:600;">ejercicios de fundamentos</a> y luego los <a href="../articulos/base-de-datos-relacionales/ejercicios/ejercicios-consultas.html" style="color:#06b6d4;font-weight:600;">ejercicios de consultas</a>.
+            </p>
+        </section>
 
         <div class="podcast-actions">
             <a href="../articulos/base-de-datos-relacionales/que-es-sql.html"
                class="podcast-btn">
-                📚 Ver artículo relacionado
+                📚 Ver artículo completo: ¿Qué es SQL?
             </a>
         </div>
 

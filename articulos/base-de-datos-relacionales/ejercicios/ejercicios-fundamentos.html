@@ -31,9 +31,41 @@
     <link rel="icon" type="image/png" href="../../../imagenes/logo.png">
     <link rel="stylesheet" href="../../../css/StyleEjercicios.css">
     <script src="../../../js/ejercicios.js" defer></script>
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1323641111499660"
-         crossorigin="anonymous"></script>
+    <!-- Datos estructurados -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "Ejercicios Fundamentos SQL",
+            "description": "Practicá SQL con 10 ejercicios de fundamentos: CREATE DATABASE, CREATE TABLE, INSERT, SELECT, WHERE, UPDATE, DELETE y ORDER BY con validación automática.",
+            "author": {
+                "@type": "Organization",
+                "name": "BDD Fácil"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "BDD Fácil"
+            },
+            "inLanguage": "es",
+            "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "https://bdd-facil.netlify.app/articulos/base-de-datos-relacionales/ejercicios/ejercicios-fundamentos.html"
+            }
+        }
+    </script>
+    <!-- Consentimiento previo a AdSense -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+    </script>
+    <script defer src="/cookies/index.js"></script>
 </head>
 
 <body>
@@ -92,7 +124,7 @@
         <h3 class="sidebar-section">📝 Ejercicios</h3>
         <ul>
             <li><a href="ejercicios-fundamentos.html" class="active-link">Nivel 1 - Fundamentos</a></li>
-            <li><a href="#" class="locked-level" id="nivel2-link">🔒 Nivel 2 - Consultas SQL</a></li>
+            <li><a href="ejercicios-consultas.html" id="nivel2-link">Nivel 2 - Consultas SQL</a></li>
         </ul>
 
         <h3 class="sidebar-section">⚖️ Legal</h3>
@@ -127,6 +159,8 @@
             </div>
         </div>
     </section>
+
+    <p class="header-subtitle">La corrección revisa la estructura de la sentencia y acepta formas equivalentes habituales; en este nivel no se ejecuta SQL en el navegador.</p>
 
     <!-- EXERCISE CONTAINER -->
     <div class="exercise-container">

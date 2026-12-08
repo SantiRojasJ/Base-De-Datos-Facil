@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Básico -->
+    <title>Subconsultas en FROM: Usar una Consulta como Tabla | BDD Fácil</title>
+    <meta name="description" content="Aprende qué es una subconsulta en FROM en SQL, cómo usar el resultado de una consulta como tabla, para qué sirven los alias y cómo relacionarla con otras tablas mediante JOIN.">
+    <meta name="keywords" content="subconsulta en FROM, tabla derivada, SQL, subconsultas, JOIN, GROUP BY, COUNT, alias, DML">
+    <meta name="author" content="BDD Fácil">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Subconsultas en FROM: Usar una Consulta como Tabla">
+    <meta property="og:description" content="Aprende a usar el resultado de una consulta como una tabla en la consulta externa y a relacionarlo con JOIN.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://bdd-facil.netlify.app/articulos/base-de-datos-relacionales/dml/subconsultas-from.html">
+    <meta property="og:site_name" content="BDD Fácil">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Subconsultas en FROM: Usar una Consulta como Tabla">
+    <meta name="twitter:description" content="Explicación sencilla de las subconsultas en FROM con ejemplos progresivos.">
+
+    <!-- Article Meta -->
+    <meta property="article:published_time" content="2026-07-28">
+    <meta property="article:author" content="BDD Fácil">
+    <meta property="article:section" content="DML">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://bdd-facil.netlify.app/articulos/base-de-datos-relacionales/dml/subconsultas-from.html">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../../../imagenes/logo.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../../css/Styles.css">
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Subconsultas en FROM: Usar una Consulta como Tabla",
+        "description": "Aprende qué es una subconsulta en FROM en SQL, cómo usar el resultado de una consulta como tabla, para qué sirven los alias y cómo relacionarla con otras tablas mediante JOIN.",
+        "author": {
+            "@type": "Organization",
+            "name": "BDD Fácil"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "BDD Fácil"
+        },
+        "datePublished": "2026-07-28",
+        "inLanguage": "es",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://bdd-facil.netlify.app/articulos/base-de-datos-relacionales/dml/subconsultas-from.html"
+        }
+    }
+    </script>
+    <!-- Consentimiento previo a AdSense -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+    </script>
+    <script defer src="/cookies/index.js"></script>
+</head>
+<body>
+
+<main class="main-content">
+    <a href="../../../index.html" class="back-button">← Volver al inicio</a>
+
+    <!-- Breadcrumb -->
+    <nav style="margin-bottom: 2rem; font-size: 0.9rem; color: #94a3b8;">
+        <ol style="list-style: none; display: flex; gap: 0.5rem; padding: 0;">
+            <li><a href="../../../index.html" style="color: #06b6d4; text-decoration: none;">Inicio</a></li>
+            <li><span style="color: #64748b;">/</span></li>
+            <li><a href="select.html" style="color: #06b6d4; text-decoration: none;">DML</a></li>
+            <li><span style="color: #64748b;">/</span></li>
+            <li aria-current="page" style="color: #94a3b8;">Subconsultas en FROM</li>
+        </ol>
+    </nav>
+
+    <article>
+        <header class="article-header">
+            <span class="article-category">DML</span>
+            <h1 class="article-title">Subconsultas en FROM: Usar una Consulta como Tabla</h1>
+            <div class="article-meta">
+                <span>Publicado: Julio 2026</span> • <span>Lectura: 8 min</span>
+            </div>
+        </header>
+
+        <div class="article-content">
+            <!-- Índice del artículo -->
+            <section style="background: rgba(139, 92, 246, 0.05); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 12px; padding: 2rem; margin-bottom: 2rem;">
+                <h2 style="margin-top: 0;">Índice del artículo</h2>
+                <ul style="margin-bottom: 0;">
+                    <li><a href="#introduccion" style="color: #06b6d4; text-decoration: none;">Introducción</a></li>
+                    <li><a href="#que-aprenderas" style="color: #06b6d4; text-decoration: none;">¿Qué aprenderás?</a></li>
+                    <li><a href="#idea-clave" style="color: #06b6d4; text-decoration: none;">La idea clave</a></li>
+                    <li><a href="#paso-1" style="color: #06b6d4; text-decoration: none;">Paso 1: una consulta de agrupación</a></li>
+                    <li><a href="#paso-2" style="color: #06b6d4; text-decoration: none;">Paso 2: poner la consulta dentro de FROM</a></li>
+                    <li><a href="#parentesis-alias" style="color: #06b6d4; text-decoration: none;">Paréntesis y alias</a></li>
+                    <li><a href="#paso-3" style="color: #06b6d4; text-decoration: none;">Paso 3: relacionarla con otra tabla</a></li>
+                    <li><a href="#resumen" style="color: #06b6d4; text-decoration: none;">Resumen</a></li>
+                    <li><a href="#errores" style="color: #06b6d4; text-decoration: none;">Errores comunes</a></li>
+                    <li><a href="#ejercicios" style="color: #06b6d4; text-decoration: none;">Para practicar</a></li>
+                </ul>
+            </section>
+
+            <h2 id="introduccion">Introducción</h2>
+            <p>Hasta ahora usaste subconsultas en <code>WHERE</code> para filtrar datos, por ejemplo con <code>IN</code>. También usaste <code>GROUP BY</code> para agrupar filas y <code>COUNT</code> para contar cuántas hay en cada grupo.</p>
+            <p>En este artículo vas a aprender otra forma de usar una consulta: colocarla dentro de <code>FROM</code>. Así, el <strong>resultado</strong> de esa consulta se puede usar como si fuera una tabla dentro de la consulta más grande.</p>
+
+            <h2 id="que-aprenderas">¿Qué aprenderás?</h2>
+            <ul>
+                <li>Qué es una subconsulta en <code>FROM</code>.</li>
+                <li>Cómo el resultado de una consulta se usa como una tabla.</li>
+                <li>Para qué sirve el alias de la subconsulta.</li>
+                <li>Cómo relacionar ese resultado con otras tablas mediante <code>JOIN</code>.</li>
+            </ul>
+
+            <h2 id="idea-clave">La idea clave</h2>
+            <p>Imaginá que primero calculás un resumen (por ejemplo, cuántos alumnos hay por carrera) y después usás ese resumen como una tabla más para combinarlo con otros datos.</p>
+            <p>Eso es exactamente lo que hace una subconsulta en <code>FROM</code>: ejecuta una consulta interna, obtiene su resultado y lo pone a disposición de la consulta externa.</p>
+            <p><strong>Importante:</strong> ese resultado no es una base de datos ni una tabla permanente. Existe y se usa solamente dentro de esa consulta.</p>
+
+            <h2 id="paso-1">Paso 1: una consulta de agrupación</h2>
+            <p>Empecemos con una consulta que ya conocés. Esta cuenta cuántos alumnos hay en cada carrera:</p>
+            <pre><code>SELECT id_carrera, COUNT(*) AS cantidad_alumnos
+FROM Alumnos
+GROUP BY id_carrera;</code></pre>
+            <p>¿Qué hace?</p>
+            <ul>
+                <li>Toma la tabla <code>Alumnos</code>.</li>
+                <li>Agrupa las filas por <code>id_carrera</code>.</li>
+                <li>Cuenta cuántas filas hay en cada grupo con <code>COUNT(*)</code>.</li>
+                <li>Devuelve dos columnas: <code>id_carrera</code> y <code>cantidad_alumnos</code>.</li>
+            </ul>
+            <p>El resultado se ve así (con datos de ejemplo):</p>
+            <pre><code>id_carrera  cantidad_alumnos
+----------  ----------------
+1           4
+2           3
+3           3
+4           2</code></pre>
+
+            <h2 id="paso-2">Paso 2: poner la consulta dentro de FROM</h2>
+            <p>Ahora usemos esa consulta como si fuera una tabla:</p>
+            <pre><code>SELECT *
+FROM (
+    SELECT id_carrera, COUNT(*) AS cantidad_alumnos
+    FROM Alumnos
+    GROUP BY id_carrera
+) AS A;</code></pre>
+            <p>Vamos parte por parte:</p>
+            <ul>
+                <li>La <strong>consulta interna</strong> (la que está entre paréntesis) calcula el resumen por carrera.</li>
+                <li>Ese resumen devuelve las columnas <code>id_carrera</code> y <code>cantidad_alumnos</code>.</li>
+                <li>La <strong>consulta externa</strong> hace <code>SELECT * FROM ...</code> y trata ese resultado como una tabla.</li>
+            </ul>
+
+            <h2 id="parentesis-alias">Paréntesis y alias</h2>
+            <p><strong>¿Por qué va entre paréntesis?</strong> Porque la consulta externa necesita saber que todo ese bloque es una fuente de datos. Los paréntesis agrupan la subconsulta completa.</p>
+            <p><strong>¿Para qué sirve el alias <code>A</code>?</strong> Le da un nombre a ese resultado para poder referenciarlo en la consulta externa. Por ejemplo, podés escribir <code>A.id_carrera</code> o <code>A.cantidad_alumnos</code> para usar sus columnas.</p>
+            <p>Sin alias, muchos motores de base de datos no pueden identificar la subconsulta dentro de <code>FROM</code>.</p>
+
+            <h2 id="paso-3">Paso 3: relacionarla con otra tabla mediante INNER JOIN</h2>
+            <p>El resumen por sí solo muestra el <code>id_carrera</code>, pero no el nombre de la carrera. Podemos relacionarlo con la tabla <code>Carreras</code> mediante <code>INNER JOIN</code>:</p>
+            <pre><code>SELECT C.nombre_carrera, A.cantidad_alumnos
+FROM Carreras C
+INNER JOIN (
+    SELECT id_carrera, COUNT(*) AS cantidad_alumnos
+    FROM Alumnos
+    GROUP BY id_carrera
+) AS A ON A.id_carrera = C.id_carrera;</code></pre>
+            <p>¿Cómo funciona?</p>
+            <ul>
+                <li><code>Carreras C</code> es la tabla de carreras.</li>
+                <li>La subconsulta <code>A</code> devuelve los conteos por carrera.</li>
+                <li><code>INNER JOIN ... ON A.id_carrera = C.id_carrera</code> une cada carrera con su conteo usando la columna en común.</li>
+                <li>La consulta externa puede mostrar columnas de <code>C</code> y de <code>A</code>.</li>
+            </ul>
+            <p>El resultado sería algo así:</p>
+            <pre><code>nombre_carrera               cantidad_alumnos
+---------------------------  ----------------
+Ingeniería en Sistemas       4
+Sistemas de Información      3
+Administración de Empresas   3
+Contaduría Pública           2</code></pre>
+            <p>También podés filtrar el resumen con <code>HAVING</code> dentro de la subconsulta, por ejemplo para quedarte solo con las carreras que tienen más de dos alumnos. Esa idea la vas a usar en el ejercicio integrador de consultas.</p>
+
+            <h2 id="resumen">Resumen</h2>
+            <ul>
+                <li>Una subconsulta en <code>FROM</code> es una consulta que se usa como fuente de datos de otra consulta.</li>
+                <li>El resultado de la consulta interna se comporta como una tabla dentro de la consulta externa.</li>
+                <li>El alias le da un nombre a ese resultado y permite usar sus columnas.</li>
+                <li>Podés relacionar la subconsulta con otras tablas mediante <code>JOIN</code>.</li>
+                <li>Ese resultado no es una tabla permanente: vive solo dentro de la consulta.</li>
+            </ul>
+
+            <h2 id="errores">Errores comunes</h2>
+            <ul>
+                <li><strong>Olvidar el alias:</strong> la subconsulta en <code>FROM</code> necesita un nombre para ser referenciada.</li>
+                <li><strong>Usar columnas que la subconsulta no devuelve:</strong> la consulta externa solo puede usar las columnas que aparecen en el <code>SELECT</code> de la subconsulta.</li>
+                <li><strong>Confundirla con una tabla real:</strong> el resultado existe solo durante esa consulta.</li>
+                <li><strong>Olvidar los paréntesis:</strong> son necesarios para delimitar la subconsulta.</li>
+            </ul>
+
+            <h2 id="ejercicios">Para practicar</h2>
+            <p>Ahora que conocés las subconsultas en <code>FROM</code>, volvé a los <a href="../ejercicios/ejercicios-consultas.html" style="color: #06b6d4; text-decoration: none;">ejercicios de consultas SQL</a> y resolvé el ejercicio integrador usando este concepto.</p>
+
+            <!-- Navegación entre artículos -->
+            <div style="display: flex; justify-content: space-between; margin-top: 3rem;">
+                <a href="select.html" id="link-anterior" style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: white; padding: 1rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 600; display: inline-block; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);">
+                    ← Anterior: SELECT
+                </a>
+                <a href="../ejercicios/ejercicios-consultas.html" id="link-siguiente" style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: white; padding: 1rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 600; display: inline-block; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);">
+                    Ejercicios de consultas →
+                </a>
+            </div>
+        </div>
+    </article>
+</main>
+
+<script src="../../../js/progreso-lectura.js"></script>
+<script>
+    ProgresoLectura.inicializar({
+        articuloId: 'dml-subconsultas-from'
+    });
+</script>
+</body>
+</html>

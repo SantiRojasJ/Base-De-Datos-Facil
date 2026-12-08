@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>¿Qué es Neo4j? Base de Datos de Grafos NoSQL | BasesDeDatosFacil</title>
-  <meta name="description" content="Aprendé qué es Neo4j, la base de datos de grafos líder. Descubrí cómo conectar datos mediante nodos y relaciones de forma eficiente.">
+  <title>¿Qué es Neo4j? Base de Datos de Grafos NoSQL | BDD Fácil</title>
+  <meta name="description" content="Aprendé Neo4j con ejemplos de Cypher: nodos, relaciones, consultas MATCH, CREATE, WHERE y casos de uso reales.">
   <meta name="keywords" content="Neo4j, base de datos de grafos, NoSQL, Cypher, grafos, relaciones de datos, bases de datos no relacionales">
-  <meta name="author" content="BasesDeDatosFacil">
+  <meta name="author" content="BDD Fácil">
   <meta name="robots" content="index, follow">
 
   <!-- CANONICAL CORRECTO -->
@@ -18,15 +18,48 @@
   <meta property="og:description" content="Descubrí Neo4j y el poder de los grafos para conectar tus datos de manera natural.">
   <meta property="og:type" content="article">
    <meta property="og:url" content="https://bdd-facil.netlify.app/articulos/base-de-datos-no-relacionales/neo4j.html">
-  <meta property="og:site_name" content="BasesDeDatosFacil">
+  <meta property="og:site_name" content="BDD Fácil">
 
   <meta property="article:published_time" content="2026-04-04">
+  <meta property="article:author" content="BDD Fácil">
   <meta property="article:section" content="NoSQL Grafos">
 
   <link rel="stylesheet" href="../../css/Styles.css">
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1323641111499660"
-         crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+      {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "¿Qué es Neo4j? Base de Datos de Grafos NoSQL",
+          "description": "Guía práctica de Neo4j y Cypher: modelo de grafo, consultas MATCH, creación de nodos y relaciones, casos de uso y limitaciones.",
+          "author": {
+              "@type": "Organization",
+              "name": "BDD Fácil"
+          },
+          "publisher": {
+              "@type": "Organization",
+              "name": "BDD Fácil"
+          },
+          "datePublished": "2026-04-04",
+          "inLanguage": "es",
+          "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://bdd-facil.netlify.app/articulos/base-de-datos-no-relacionales/neo4j.html"
+          }
+      }
+  </script>
+    <!-- Consentimiento previo a AdSense -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+    </script>
+    <script defer src="/cookies/index.js"></script>
 </head>
 <body>
 <main class="main-content">
@@ -34,74 +67,117 @@
   <article>
     <header class="article-header">
       <span class="article-category">Bases de Datos de Grafos</span>
-      <h1 class="article-title">¿Qué es Neo4j? El poder de las conexiones</h1>
+      <h1 class="article-title">¿Qué es Neo4j? Base de Datos de Grafos NoSQL</h1>
       <div class="article-meta">
-        <span>Publicado: Abril 2026</span> • <span>Lectura: 9 min</span>
+        <span>Publicado: Abril 2026</span> • <span>Lectura: 6 min</span>
       </div>
     </header>
 
     <div class="article-content">
-      <h2>¿Qué es una Base de Datos de Grafos?</h2>
-      <p>A diferencia de las bases de datos que venimos viendo, las de <strong>Grafos</strong> no se preocupan tanto por el "dato suelto", sino por cómo se relaciona con los demás. En lugar de tablas con filas, acá usamos una estructura de red.</p>
+      <h2>Introducción</h2>
+      <p>En una base relacional, las relaciones se representan con claves foráneas y se reconstruyen con JOIN. Eso funciona muy bien, pero cuando las conexiones son el corazón del problema —amistades, rutas, dependencias, recomendaciones— escribir consultas cada vez más largas se vuelve doloroso. Las bases de datos de grafos guardan esas conexiones como parte del modelo.</p>
+      <p><strong>Neo4j</strong> es una base de datos de grafos escrita en Java que usa un modelo de propiedades: nodos y relaciones pueden tener atributos. Su lenguaje de consulta es <strong>Cypher</strong>, diseñado para describir patrones de forma visual.</p>
 
-
-
-      <p><strong>Los tres pilares de un grafo:</strong></p>
+      <h2>Los tres pilares de un grafo</h2>
       <ul>
-        <li><strong>Nodos:</strong> Son los objetos o entidades (ej: una "Persona", un "Producto").</li>
-        <li><strong>Relaciones:</strong> Son las flechas que conectan los nodos. Siempre tienen un nombre y una dirección (ej: "Ana" -> <em>ES_AMIGA_DE</em> -> "Carlos").</li>
-        <li><strong>Propiedades:</strong> Es la información extra que guardamos dentro de los nodos o relaciones (ej: la "edad" de la persona o la "fecha" desde que son amigos).</li>
+        <li><strong>Nodos:</strong> entidades como <code>Persona</code>, <code>Producto</code> o <code>Ciudad</code>. Se agrupan con etiquetas.</li>
+        <li><strong>Relaciones:</strong> conexiones con nombre y dirección, por ejemplo <code>AMIGO_DE</code> o <code>COMPRÓ</code>. Siempre salen de un nodo y llegan a otro.</li>
+        <li><strong>Propiedades:</strong> pares campo-valor dentro de nodos o relaciones, como <code>edad: 30</code> o <code>desde: 2023</code>.</li>
+      </ul>
+      <p>La dirección importa: <code>(Ana)-[:AMIGO_DE]-&gt;(Carlos)</code> no es lo mismo que <code>(Carlos)-[:AMIGO_DE]-&gt;(Ana)</code>. Podemos crear ambas flechas o consultar sin dirección si el negocio lo permite.</p>
+      <p>Conviene usar etiquetas en singular y tipos de relación en mayúsculas con guion bajo. Antes de cargar datos, definí qué identifica a cada persona: dos nodos para el mismo usuario rompen cualquier recomendación. Las propiedades sirven para atributos simples; si un dato necesita conectarse con otros, modelalo como nodo.</p>
+
+      <h2>Crear datos con CREATE</h2>
+      <p>En Cypher, los paréntesis representan nodos y los corchetes, relaciones. Este ejemplo crea dos personas, una amistad y una propiedad en la flecha:</p>
+      <pre><code>CREATE (ana:Persona {nombre: 'Ana', edad: 30})
+CREATE (carlos:Persona {nombre: 'Carlos', edad: 35})
+CREATE (ana)-[:AMIGO_DE {desde: 2023}]-&gt;(carlos);</code></pre>
+      <p><code>ana</code> y <code>carlos</code> son variables válidas solo dentro de la consulta. <code>Persona</code> es la etiqueta y el bloque entre llaves define propiedades. La última línea crea la relación dirigida y guarda el año en que empezó.</p>
+      <p>Si la relación puede repetirse, conviene <code>MERGE</code> en lugar de <code>CREATE</code>:</p>
+      <pre><code>MATCH (a:Persona {nombre: 'Ana'}), (m:Persona {nombre: 'María'})
+MERGE (a)-[:AMIGO_DE]-&gt;(m);</code></pre>
+      <p><code>MERGE</code> reutiliza el patrón si ya existe y lo crea si no. Así evitamos duplicados al ejecutar la misma carga dos veces.</p>
+
+      <h2>Consultar con MATCH, WHERE y RETURN</h2>
+      <p><code>MATCH</code> describe el patrón que buscamos, <code>WHERE</code> filtra y <code>RETURN</code> define qué se muestra:</p>
+      <pre><code>MATCH (p:Persona)
+WHERE p.edad &gt;= 30
+RETURN p.nombre AS nombre, p.edad AS edad
+ORDER BY edad DESC;</code></pre>
+      <p>El resultado son dos columnas con alias. <code>ORDER BY</code> acepta el alias <code>edad</code> porque <code>RETURN</code> lo definió antes. Esta consulta no modifica nada.</p>
+      <p>Para seguir relaciones, incluimos la flecha en el patrón:</p>
+      <pre><code>MATCH (ana:Persona {nombre: 'Ana'})-[:AMIGO_DE]-&gt;(amigo:Persona)
+RETURN amigo.nombre AS amigo;</code></pre>
+      <p>Acá Neo4j parte de Ana y devuelve cada nodo alcanzado por una relación <code>AMIGO_DE</code>. No hace falta una tabla intermedia ni un JOIN explícito: el recorrido ya está en la consulta.</p>
+      <p>Las relaciones también se filtran. Si queremos amistades recientes, guardamos la flecha en <code>r</code> y usamos su propiedad:</p>
+      <pre><code>MATCH (ana:Persona {nombre: 'Ana'})-[r:AMIGO_DE]-&gt;(amigo)
+WHERE r.desde &gt;= 2022
+RETURN amigo.nombre AS amigo, r.desde AS desde;</code></pre>
+      <p>Ese <code>WHERE</code> no mira la edad de Ana: evalúa el año guardado en la relación. Es una diferencia importante frente a las tablas, donde la fecha de amistad suele vivir en una tabla intermedia.</p>
+      <p>También podemos indicar longitud variable. Este ejemplo busca amigos y amigos de amigos, descarta Ana y elimina repetidos:</p>
+      <pre><code>MATCH (ana:Persona {nombre: 'Ana'})-[:AMIGO_DE*1..2]-&gt;(otro:Persona)
+WHERE otro &lt;&gt; ana
+RETURN DISTINCT otro.nombre AS sugerencia
+ORDER BY sugerencia;</code></pre>
+      <p>El rango <code>*1..2</code> limita el recorrido a dos saltos. Sin un límite, una red densa puede generar muchísimos caminos.</p>
+
+      <h2>Actualizar y borrar</h2>
+      <pre><code>MATCH (p:Persona {nombre: 'Ana'})
+SET p.edad = 31;
+
+MATCH (p:Persona {nombre: 'Carlos'})
+DETACH DELETE p;</code></pre>
+      <p><code>SET</code> modifica propiedades. Neo4j no permite borrar un nodo que todavía tiene relaciones: <code>DETACH DELETE</code> elimina primero esas flechas y después el nodo. Usalo cuando realmente querés destruirlas.</p>
+
+      <h2>Casos de uso</h2>
+      <ul>
+        <li><strong>Redes y recomendaciones:</strong> sugerir amigos o productos a partir de conexiones compartidas.</li>
+        <li><strong>Detección de fraude:</strong> encontrar cuentas relacionadas por transferencias, dispositivos o direcciones.</li>
+        <li><strong>Grafo de conocimiento:</strong> representar conceptos, autores, obras y citas con significado explícito.</li>
+        <li><strong>Infraestructura:</strong> mapear servicios que dependen de otros y detectar impacto ante una caída.</li>
+        <li><strong>Rutas:</strong> calcular caminos entre puntos de una red, con distancias u otros costos.</li>
       </ul>
 
-      <h2>Introducción a Neo4j</h2>
-      <p><strong>Neo4j</strong> es la base de datos de grafos más popular del mundo. Está escrita en Java y es la herramienta perfecta cuando las relaciones entre tus datos son igual de importantes que los datos mismos.</p>
-
-      <h3>Cypher: El lenguaje de Neo4j</h3>
-      <p>Neo4j no usa SQL, usa un lenguaje llamado <strong>Cypher</strong>. Lo mejor de Cypher es que es muy visual: literal usás paréntesis para los nodos y flechas para las relaciones.</p>
-
-      <h4>Ejemplo de creación:</h4>
-      <pre><code>// Creamos a Ana y Carlos, y los conectamos
-CREATE (a:Persona {nombre: 'Ana', edad: 30})
-CREATE (b:Persona {nombre: 'Carlos', edad: 35})
-CREATE (a)-[:AMIGO_DE]->(b);</code></pre>
-
-      <h2>Operaciones básicas en Neo4j</h2>
-      <p>Siguiendo la guía de nuestra unidad, estas son las jugadas básicas que tenés que saber:</p>
-
-      <ul>
-        <li><strong>Consultar (MATCH):</strong> Para buscar datos. Si querés ver todos los amigos de Ana: <br>
-          <code>MATCH (p:Persona {nombre: 'Ana'})-[:AMIGO_DE]->(amigo) RETURN amigo</code></li>
-
-        <li><strong>Actualizar (SET):</strong> Para cambiar un dato. Por ejemplo, si Ana cumple años: <br>
-          <code>MATCH (p:Persona {nombre: 'Ana'}) SET p.edad = 31</code></li>
-
-        <li><strong>Borrar (DETACH DELETE):</strong> Para eliminar un nodo. En grafos, no podés borrar algo que tiene conexiones sueltas, por eso usamos <em>DETACH</em> para cortar todas las flechas antes de borrar el nodo: <br>
-          <code>MATCH (p:Persona {nombre: 'Carlos'}) DETACH DELETE p</code></li>
-      </ul>
-
-      <h2>¿Cuándo usar Neo4j?</h2>
-      <ul>
-        <li><strong>Redes Sociales:</strong> Para calcular quién conoce a quién o sugerir nuevos amigos.</li>
-        <li><strong>Sistemas de Recomendación:</strong> "A los que compraron este celular, también les gustó este protector".</li>
-        <li><strong>Detección de Fraude:</strong> Para ver patrones de transferencias raras entre cuentas sospechosas.</li>
-        <li><strong>Logística y Rutas:</strong> Para encontrar el camino más corto entre dos puntos.</li>
-      </ul>
-
-      <h2>Ventajas y Desventajas</h2>
+      <h2>Ventajas y desventajas</h2>
       <table style="width:100%; border-collapse: collapse; margin: 20px 0;">
         <tr style="background-color: #f3f4f6;">
           <th style="padding: 10px; border: 1px solid #ddd;">Ventajas</th>
           <th style="padding: 10px; border: 1px solid #ddd;">Desventajas</th>
         </tr>
         <tr>
-          <td style="padding: 10px; border: 1px solid #ddd;">Rendimiento increíble en consultas de relaciones profundas.</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">No es tan eficiente para procesar grandes volúmenes de datos que no están conectados.</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">Recorrer relaciones profundas suele ser más eficiente que encadenar JOIN.</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">No destaca en escaneos masivos ni en agregaciones típicas de analítica.</td>
         </tr>
         <tr>
-          <td style="padding: 10px; border: 1px solid #ddd;">Modelo de datos muy natural y fácil de entender.</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">Cypher tiene una curva de aprendizaje si venís muy acostumbrado a SQL.</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">El modelo se parece a los diagramas que dibuja el equipo de negocio.</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">Cypher requiere otra forma de pensar si se viene de <a href="../base-de-datos-relacionales/que-es-sql.html">SQL</a>.</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px; border: 1px solid #ddd;">Las relaciones pueden tener propiedades y significado propio.</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">Un patrón mal acotado puede consumir memoria y tiempo.</td>
         </tr>
       </table>
+
+      <h2>¿Cuándo no usar Neo4j?</h2>
+      <p>Si tus datos son registros planos que se consultan por identificador, una base relacional o una clave-valor como <a href="redis-bdd-clave-valor.html">Redis</a> puede ser más simple. Para escrituras distribuidas de gran volumen, mirá <a href="cassandra.html">Cassandra</a>; para documentos con estructura variable, <a href="base-de-datos-documentales/mongodb.html">MongoDB</a>. Antes de elegir, repasá las diferencias entre modelos en <a href="base-de-datos-nosql.html">NoSQL</a>. Un grafo aporta valor cuando las conexiones se consultan con frecuencia, no cuando solo existen en el papel.</p>
+
+      <h2>Errores comunes</h2>
+      <ul>
+        <li>Olvidar la dirección de una relación y obtener cero resultados.</li>
+        <li>Usar <code>CREATE</code> en cargas repetibles cuando correspondía <code>MERGE</code>.</li>
+        <li>Dejar patrones de longitud variable sin límite superior.</li>
+        <li>Guardar en propiedades datos que son entidades con identidad propia.</li>
+        <li>Aplicar <code>DELETE</code> sin <code>DETACH</code> y confundirse con el error de relaciones pendientes.</li>
+        <li>No definir unicidad para identificadores de negocio, lo que habilita nodos duplicados.</li>
+      </ul>
+
+      <h2>Ejercicios breves</h2>
+      <ul>
+        <li>Creá tres nodos <code>Persona</code> y conectalos con <code>CONOCE_A</code>.</li>
+        <li>Escribí una consulta con <code>WHERE</code> que devuelva solo mayores de 25 años.</li>
+        <li>Agregá una propiedad <code>ciudad</code> a una relación existente.</li>
+        <li>Buscá conocidos de conocidos con un rango de dos saltos y sin repetidos.</li>
+      </ul>
 
       <div style="margin-top: 3rem; text-align: center;">
         <a href="base-de-datos-nosql.html" id="link-anterior" style="background: linear-gradient(135deg, #008cc1 0%, #45b1e8 100%); color: white; padding: 1rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 600; display: inline-block; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(0, 140, 193, 0.4);">

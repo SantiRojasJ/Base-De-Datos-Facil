@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO Básico -->
-    <title>¿Qué es SQL? Lenguaje de Consultas Estructuradas | BDD Facil</title>
-    <meta name="description" content="Descubre qué es SQL, el lenguaje estándar para gestionar bases de datos relacionales. Aprende sus características, usos y ventajas.">
+    <title>¿Qué es SQL? Lenguaje de Consultas Estructuradas | BDD Fácil</title>
+    <meta name="description" content="Aprendé qué es SQL con ejemplos completos de CREATE TABLE, INSERT y SELECT, errores frecuentes y ejercicios para practicar.">
     <meta name="keywords" content="SQL, base de datos, lenguaje SQL, consultas SQL, qué es SQL, bases de datos relacionales">
-    <meta name="author" content="BDD Facil">
+    <meta name="author" content="BDD Fácil">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph -->
@@ -16,20 +16,52 @@
     <meta property="og:description" content="Aprende qué es SQL y cómo funciona el lenguaje estándar para gestionar bases de datos relacionales.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://bdd-facil.netlify.app/articulos/base-de-datos-relacionales/que-es-sql.html">
-    <meta property="og:site_name" content="BDD Facil">
+    <meta property="og:site_name" content="BDD Fácil">
 
     <!-- Article Meta -->
     <meta property="article:published_time" content="2026-02-01">
-    <meta property="article:author" content="BDD Facil">
+    <meta property="article:author" content="BDD Fácil">
     <meta property="article:section" content="SQL">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://bdd-facil.netlify.app/articulos/base-de-datos-relacionales/que-es-sql.html">
 
     <link rel="stylesheet" href="../../css/Styles.css">
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1323641111499660"
-         crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "¿Qué es SQL? Lenguaje de Consultas Estructuradas",
+            "description": "Guía introductoria a SQL con ejemplos de CREATE TABLE, INSERT y SELECT, errores comunes y ejercicios breves.",
+            "author": {
+                "@type": "Organization",
+                "name": "BDD Fácil"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "BDD Fácil"
+            },
+            "datePublished": "2026-02-01",
+            "inLanguage": "es",
+            "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "https://bdd-facil.netlify.app/articulos/base-de-datos-relacionales/que-es-sql.html"
+            }
+        }
+    </script>
+    <!-- Consentimiento previo a AdSense -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+    </script>
+    <script defer src="/cookies/index.js"></script>
 </head>
 <body>
 
@@ -39,51 +71,106 @@
     <article>
         <header class="article-header">
             <span class="article-category">SQL Básico</span>
-            <h1 class="article-title">¿Qué es SQL y Para Qué Sirve?</h1>
+            <h1 class="article-title">¿Qué es SQL? Lenguaje de Consultas Estructuradas</h1>
             <div class="article-meta">
-                <span>Publicado: Febrero 2026</span> • <span>Lectura: 7 min</span>
+                <span>Publicado: Febrero 2026</span> • <span>Lectura: 6 min</span>
             </div>
         </header>
 
         <div class="article-content">
+            <h2>Introducción</h2>
+            <p>Cuando abrimos una aplicación de ventas, un sistema de turnos o una tienda online, casi siempre hay una base de datos detrás. Alguien tuvo que crear esas tablas, cargar los registros y escribir las consultas que devuelven la información. SQL es el lenguaje que permite hacer todo eso.</p>
+            <p>Su sintaxis se parece al inglés: <code>SELECT</code> para elegir, <code>FROM</code> para indicar la tabla, <code>WHERE</code> para filtrar. Esa cercanía ayuda a leer una consulta incluso si no escribimos código todos los días.</p>
+
             <h2>¿Qué es SQL?</h2>
-            <p><strong>SQL</strong> (Structured Query Language o Lenguaje de Consulta Estructurado) es un lenguaje diseñado específicamente para trabajar con bases de datos relacionales. Su función principal es permitir que los usuarios realicen diferentes operaciones sobre los datos almacenados.</p>
+            <p><strong>SQL</strong> (Structured Query Language, o Lenguaje de Consulta Estructurado) es el lenguaje estándar para trabajar con bases de datos relacionales. Se apoya en el modelo relacional: datos organizados en tablas con filas y columnas, donde las relaciones se representan con claves.</p>
+            <p>El estándar lo mantienen ISO y ANSI, pero cada motor —SQL Server, PostgreSQL, MySQL, Oracle, entre otros— agrega sus propias extensiones. Por eso una consulta simple suele ser portable, mientras que detalles como autoincrementales o funciones de fecha pueden cambiar de un sistema a otro.</p>
 
-            <p>Este lenguaje combina conceptos del álgebra relacional y del cálculo relacional, lo que permite realizar consultas de manera sencilla utilizando una sintaxis similar al idioma inglés. Esto facilita la recuperación de información específica desde una base de datos sin necesidad de escribir algoritmos complejos.</p>
-
-            <p>SQL es reconocido como estándar internacional por organizaciones como <strong>ISO</strong> (Organización Internacional de Normalización) y <strong>ANSI</strong> (Instituto Nacional Estadounidense de Estándares). Sin embargo, cada sistema de gestión de bases de datos puede incluir extensiones o variaciones propias del lenguaje.</p>
-
-            <h2>¿Para qué se utiliza SQL?</h2>
-            <p>SQL va mucho más allá de ser simplemente un lenguaje de consulta. Permite gestionar completamente un sistema de base de datos, cubriendo aspectos como:</p>
+            <h2>¿Para qué sirve?</h2>
+            <p>SQL cubre todo el ciclo de vida de los datos:</p>
             <ul>
-                <li><strong>Diseño de estructuras:</strong> Crear y modificar la organización de tablas, definir tipos de datos y establecer las conexiones entre diferentes conjuntos de información.</li>
-                <li><strong>Agregar información:</strong> Incorporar nuevos datos a las tablas existentes en la base de datos.</li>
-                <li><strong>Recuperar datos:</strong> Buscar y obtener información específica aplicando diferentes filtros y condiciones de búsqueda.</li>
-                <li><strong>Modificar registros:</strong> Actualizar valores existentes cuando la información necesita cambios.</li>
-                <li><strong>Borrar información:</strong> Eliminar datos obsoletos o innecesarios de forma segura.</li>
-                <li><strong>Conectar tablas:</strong> Establecer relaciones entre diferentes tablas mediante el uso de claves que las vinculan.</li>
-                <li><strong>Gestionar permisos:</strong> Controlar qué usuarios pueden acceder a qué información y qué operaciones pueden realizar.</li>
-                <li><strong>Controlar transacciones:</strong> Garantizar que las operaciones sobre los datos se completen correctamente o se reviertan en caso de error, manteniendo la consistencia.</li>
+                <li><strong>Definir estructura:</strong> crear y modificar tablas, columnas, claves y restricciones.</li>
+                <li><strong>Cargar información:</strong> insertar registros nuevos con valores válidos.</li>
+                <li><strong>Consultar:</strong> recuperar filas, ordenarlas, agruparlas y combinar varias tablas.</li>
+                <li><strong>Actualizar y borrar:</strong> corregir valores o eliminar registros con criterios precisos.</li>
+                <li><strong>Controlar acceso y transacciones:</strong> decidir quién puede hacer qué y confirmar o revertir operaciones.</li>
+            </ul>
+            <p>Esas familias se agrupan en DDL (definición), DML (manipulación), DCL (control de acceso) y TCL (control de transacciones). No hace falta memorizar las siglas al principio, pero sirve para ubicar cada comando.</p>
+            <p>Otra ventaja es que SQL es declarativo: describís el resultado que querés y el motor decide cómo obtenerlo. Podés agregar índices o cambiar el plan de ejecución sin reescribir la consulta. Las restricciones y transacciones, además, concentran las reglas en la base: así varias aplicaciones no cargan datos inválidos por accidente.</p>
+
+            <h2>Ejemplo 1: crear tablas y cargar datos</h2>
+            <p>Vamos a modelar clientes y pedidos. Cada pedido pertenece a un cliente, así que la tabla <code>pedidos</code> guarda la clave de <code>clientes</code>:</p>
+            <pre><code>CREATE TABLE clientes (
+    id_cliente INTEGER NOT NULL,
+    nombre VARCHAR(100) NOT NULL,
+    email VARCHAR(255),
+    CONSTRAINT pk_clientes PRIMARY KEY (id_cliente)
+);
+
+CREATE TABLE pedidos (
+    id_pedido INTEGER NOT NULL,
+    id_cliente INTEGER NOT NULL,
+    fecha_pedido DATE NOT NULL,
+    total DECIMAL(10,2) NOT NULL,
+    CONSTRAINT pk_pedidos PRIMARY KEY (id_pedido),
+    CONSTRAINT fk_pedidos_clientes FOREIGN KEY (id_cliente)
+        REFERENCES clientes (id_cliente)
+);</code></pre>
+            <p><code>PRIMARY KEY</code> identifica cada fila de forma única y <code>NOT NULL</code> impide valores vacíos donde no tienen sentido. La <code>FOREIGN KEY</code> evita cargar un pedido con un cliente inexistente. <code>DECIMAL(10,2)</code> reserva diez dígitos en total, dos de ellos decimales: es una opción habitual para importes. Si querés profundizar, mirá <a href="ddl/create-table.html">CREATE TABLE paso a paso</a>.</p>
+            <p>Ahora cargamos registros. Los ids se escriben explícitamente para mantener el ejemplo válido en distintos motores:</p>
+            <pre><code>INSERT INTO clientes (id_cliente, nombre, email)
+VALUES
+    (1, 'Ana Torres', 'ana@example.com'),
+    (2, 'Bruno Paz', 'bruno@example.com');
+
+INSERT INTO pedidos (id_pedido, id_cliente, fecha_pedido, total)
+VALUES
+    (101, 1, '2026-03-12', 49.90),
+    (102, 1, '2026-03-18', 12.50),
+    (103, 2, '2026-03-20', 88.00);</code></pre>
+            <p>Cada <code>INSERT</code> nombra las columnas y envía los valores en el mismo orden. Primero van los clientes, porque los pedidos dependen de ellos. Los textos entre comillas simples son literales de cadena y las fechas se escriben como <code>AAAA-MM-DD</code>. Más detalles en <a href="dml/insert.html">INSERT INTO</a>.</p>
+
+            <h2>Ejemplo 2: consultar y combinar datos</h2>
+            <p>Si queremos ver los nombres de los clientes con sus pedidos mayores o iguales a 50:</p>
+            <pre><code>SELECT c.nombre, p.fecha_pedido, p.total
+FROM clientes c
+JOIN pedidos p ON p.id_cliente = c.id_cliente
+WHERE p.total &gt;= 50
+ORDER BY p.fecha_pedido;</code></pre>
+            <p><code>JOIN ... ON</code> une las filas que comparten <code>id_cliente</code>. Los alias <code>c</code> y <code>p</code> acortan los nombres. <code>WHERE</code> descarta los pedidos chicos antes de ordenar y <code>ORDER BY</code> deja los más antiguos primero. Con los datos cargados, solo aparece Bruno con 88.00: los pedidos 101 (49.90) y 102 (12.50) no llegan a 50.</p>
+            <p>Para obtener un resumen por cliente:</p>
+            <pre><code>SELECT c.id_cliente, c.nombre,
+       COUNT(*) AS cantidad_pedidos,
+       SUM(p.total) AS total_facturado
+FROM clientes c
+JOIN pedidos p ON p.id_cliente = c.id_cliente
+GROUP BY c.id_cliente, c.nombre
+ORDER BY total_facturado DESC;</code></pre>
+            <p><code>GROUP BY</code> arma un grupo por cliente, <code>COUNT(*)</code> cuenta pedidos y <code>SUM</code> suma importes. Todas las columnas que no son agregados deben aparecer en <code>GROUP BY</code>. Podés seguir con <a href="dml/select.html">SELECT</a> y con los <a href="ejercicios/ejercicios-consultas.html">ejercicios de consultas</a>.</p>
+
+            <h2>Errores frecuentes</h2>
+            <ul>
+                <li>Olvidar el <code>ON</code> en un <code>JOIN</code>: el resultado combina todas las filas contra todas.</li>
+                <li>Usar <code>= NULL</code> en lugar de <code>IS NULL</code>; con valores nulos, la comparación no devuelve verdadero.</li>
+                <li>Confundir <code>WHERE</code> con <code>HAVING</code>: el primero filtra filas, el segundo filtra grupos.</li>
+                <li>Escribir <code>SELECT *</code> en una aplicación: trae columnas que quizá no se usan y rompe menos si el esquema cambia.</li>
+                <li>Ejecutar <code>UPDATE</code> o <code>DELETE</code> sin <code>WHERE</code> y sin haber probado antes el filtro con un <code>SELECT</code>.</li>
+                <li>Ignorar las diferencias entre motores al migrar una consulta con funciones propias.</li>
             </ul>
 
-            <h3>Ventajas de usar SQL</h3>
+            <h2>Ejercicios breves</h2>
             <ul>
-                <li><strong>Libertad de elección de proveedor:</strong> Cambiar de un sistema de base de datos a otro requiere ajustes mínimos en el código. Esto evita quedar atado a un único proveedor y permite seleccionar la solución que mejor se ajuste a cada proyecto.</li>
-
-                <li><strong>Compatibilidad entre plataformas:</strong> Las aplicaciones desarrolladas inicialmente para sistemas pequeños pueden migrar fácilmente a infraestructuras más grandes conforme los requerimientos aumentan.</li>
-
-                <li><strong>Base en el modelo relacional:</strong> Al fundamentarse en el modelo relacional, SQL permite representar cómo se relacionan los datos en escenarios reales mediante conexiones entre tablas. Esta característica simplifica el diseño y el mantenimiento de sistemas de información complejos.</li>
-
-                <li><strong>Sintaxis intuitiva:</strong> Los comandos SQL utilizan palabras y estructuras similares al inglés cotidiano, lo que reduce la curva de aprendizaje y facilita tanto la escritura como la comprensión de las instrucciones.</li>
-
-                <li><strong>Acceso inmediato:</strong> SQL funciona como lenguaje interactivo, permitiendo a los usuarios obtener resultados en tiempo real al ejecutar sus consultas directamente sobre los datos almacenados.</li>
-
-                <li><strong>Diferentes perspectivas:</strong> El lenguaje permite crear vistas personalizadas de la información, de modo que distintos usuarios pueden observar los mismos datos desde ángulos diferentes según sus necesidades específicas.</li>
-
-                <li><strong>Modelo cliente/servidor:</strong> Las aplicaciones SQL funcionan comunicándose con servidores de bases de datos a través de redes locales. Esto posibilita que varios usuarios trabajen simultáneamente con la misma información, facilitando la colaboración en tiempo real.</li>
+                <li>Creá una tabla <code>productos</code> con clave primaria, nombre y precio.</li>
+                <li>Cargá tres productos con <code>INSERT</code> y verificá el resultado con <code>SELECT</code>.</li>
+                <li>Listá los pedidos del cliente 1 ordenados por total de mayor a menor.</li>
+                <li>Contá cuántos pedidos tiene cada cliente y probá a filtrar los grupos con <code>HAVING</code>.</li>
             </ul>
+            <p>Probá cada consulta en un entorno de prueba antes de llevarla a producción: verificar el resultado con datos pequeños acorta mucho el camino cuando aparece un filtro mal escrito.</p>
 
-            <a href="../base-de-datos-relacionales/sql-server.html" id="link-siguiente" style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: white; padding: 1rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 600; display: inline-block; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);">
+            <h2>Seguí leyendo</h2>
+            <p>Después de estas bases, conviene comparar enfoques: <a href="../base-de-datos-no-relacionales/base-de-datos-nosql.html">qué son las bases de datos NoSQL</a>, <a href="sql-server.html">SQL Server</a>, <a href="../base-de-datos-relacionales/que-es-tsql.html">T-SQL</a> o <a href="../base-de-datos-no-relacionales/base-de-datos-documentales/mongodb.html">MongoDB</a>.</p>
+
+            <a href="sql-server.html" id="link-siguiente" style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: white; padding: 1rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 600; display: inline-block; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);">
                 Siguiente Artículo →
             </a>
         </div>

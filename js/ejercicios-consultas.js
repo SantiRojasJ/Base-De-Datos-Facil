@@ -36,9 +36,8 @@ var ejerciciosData = [
         pista: "Combiná INNER JOIN con WHERE para filtrar y ORDER BY para ordenar."
     },
     {
-        solucion: "SELECT C.nombre_carrera, A.cantidad_alumnos, M.cantidad_materias FROM Carreras C CROSS APPLY (SELECT COUNT(*) AS cantidad_alumnos FROM Alumnos WHERE id_carrera = C.id_carrera) AS A CROSS APPLY (SELECT COUNT(*) AS cantidad_materias FROM Materias WHERE id_carrera = C.id_carrera) AS M WHERE A.cantidad_alumnos > 2 ORDER BY A.cantidad_alumnos DESC;",
-        pista: "Usá CROSS APPLY para calcular la cantidad de alumnos y de materias por carrera, o combiná JOINs con GROUP BY y HAVING.",
-        validar: validarEjercicio10
+        solucion: "SELECT C.nombre_carrera, A.cantidad_alumnos, M.cantidad_materias FROM Carreras C INNER JOIN (SELECT id_carrera, COUNT(*) AS cantidad_alumnos FROM Alumnos GROUP BY id_carrera HAVING COUNT(*) > 2) AS A ON A.id_carrera = C.id_carrera INNER JOIN (SELECT id_carrera, COUNT(*) AS cantidad_materias FROM Materias GROUP BY id_carrera) AS M ON M.id_carrera = C.id_carrera ORDER BY A.cantidad_alumnos DESC;",
+        pista: "Agrupá los alumnos por carrera y contá cuántos hay. Usá HAVING para quedarte solo con las carreras de más de dos alumnos. Después, agrupá las materias por carrera y contalas. Usá ambas consultas como subconsultas dentro de FROM, relacioná los resultados con Carreras mediante JOIN y ordená por cantidad de alumnos de forma descendente."
     }
 ];
 
@@ -74,38 +73,178 @@ function guardarEstado() {
 
 function normalizar(sql) {
     return sql
+        .replace(/\/\*[\s\S]*?\*\//g, " ")
+        .replace(/--[^\n]*/g, " ")
         .toLowerCase()
         .replace(/\[|\]/g, "")
-        .replace(/;\s*/g, " ")
         .replace(/\s+/g, " ")
         .trim();
 }
 
+function sinCadenas(sql) {
+    return normalizar(sql).replace(/'(?:''|[^'])*'/g, "''");
+}
+
+function unaSentencia(sql) {
+    var texto = sinCadenas(normalizar(sql)).replace(/;\s*$/, "");
+    return texto.indexOf(";") === -1;
+}
+
+function coincide(sql, expresion) {
+    return expresion.test(sinCadenas(normalizar(sql)));
+}
+
+function coincideConCadenas(sql, expresion) {
+    return expresion.test(normalizar(sql));
+}
+
+function extraerGrupos(sql) {
+    var grupos = [];
+    for (var i = 0; i < sql.length; i++) {
+        if (sql.charAt(i) !== "(") continue;
+        var nivel = 0;
+        for (var j = i; j < sql.length; j++) {
+            if (sql.charAt(j) === "(") nivel++;
+            if (sql.charAt(j) === ")") {
+                nivel--;
+                if (nivel === 0) {
+                    grupos.push(sql.substring(i + 1, j));
+                    i = j;
+                    break;
+                }
+            }
+        }
+    }
+    return grupos;
+}
+
+function sinGrupos(sql) {
+    var texto = sql;
+    var anterior;
+    do {
+        anterior = texto;
+        texto = texto.replace(/\([^()]*\)/g, " ");
+    } while (texto !== anterior);
+    return texto;
+}
+
 function validarEjercicio10(respuesta) {
     var sql = normalizar(respuesta);
+    var estructura = sinCadenas(sql);
 
-    if (!/\bfrom\s+carreras\b/.test(sql)) return false;
-    if (!/\balumnos\b/.test(sql) || !/\bmaterias\b/.test(sql)) return false;
-    if (!/\bnombre_carrera\b/.test(sql)) return false;
-    if ((sql.match(/\bcount\s*\(/g) || []).length < 2) return false;
-    if (!/\border\s+by\b[\s\S]*\bdesc\b/.test(sql)) return false;
+    if (!unaSentencia(sql)) return false;
+    if (/\b(insert|update|delete|drop|create|alter|truncate|union)\b/.test(estructura)) return false;
+    if (!/\bselect\b/.test(estructura)) return false;
+    if (!/\bfrom\s+[\w.]*carreras\b/.test(estructura) && !/\bjoin\s+[\w.]*carreras\b/.test(estructura)) return false;
+    if (!/\bnombre_carrera\b/.test(estructura)) return false;
+    if (!/\bcount\s*\(/.test(estructura)) return false;
+    if (/\bcross\s+join\b/.test(estructura)) return false;
 
-    var filtroAlumnos = /(?:count\s*\([^)]*\)|cantidad_alumnos)\s*(?:>\s*2(?!\d)|>=\s*3(?!\d))/.test(sql);
-    if (!filtroAlumnos) return false;
+    var grupos = extraerGrupos(estructura).filter(function (grupo) {
+        return /\bcount\s*\(/.test(grupo);
+    });
 
-    var tieneHaving = /\bhaving\b/.test(sql);
-    var tieneGroupBy = /\bgroup\s+by\b/.test(sql);
+    grupoAlumnos = null;
+    var grupoMaterias = null;
 
-    if (tieneHaving && !tieneGroupBy) return false;
-
-    if (tieneGroupBy) {
-        return /\bjoin\s+alumnos\b/.test(sql) && /\bjoin\s+materias\b/.test(sql);
+    for (var i = 0; i < grupos.length; i++) {
+        var grupo = grupos[i];
+        if (/\balumnos\b/.test(grupo) && !/\bmaterias\b/.test(grupo)) grupoAlumnos = grupo;
+        if (/\bmaterias\b/.test(grupo) && !/\balumnos\b/.test(grupo)) grupoMaterias = grupo;
     }
 
-    if (/\bcross\s+apply\b|\bouter\s+apply\b/.test(sql)) return true;
+    if (!grupoAlumnos || !grupoMaterias) return false;
+    if (!/\bcount\s*\(\s*(?:\*|[\w.]*id_alumno)\s*\)/.test(grupoAlumnos)) return false;
+    if (!/\bcount\s*\(\s*(?:\*|[\w.]*id_materia)\s*\)/.test(grupoMaterias)) return false;
 
-    return /\bwhere\b[\s\S]*cantidad_alumnos\s*(?:>\s*2(?!\d)|>=\s*3(?!\d))/.test(sql);
+    function agrupadoOCorrelacionado(grupo) {
+        return /\bgroup\s+by\s+[\w.]*id_carrera\b/.test(grupo) ||
+            /\bwhere\s+[\w.]*id_carrera\s*=\s*[\w.]*id_carrera\b/.test(grupo);
+    }
+
+    if (!agrupadoOCorrelacionado(grupoAlumnos) || !agrupadoOCorrelacionado(grupoMaterias)) return false;
+
+    var exterior = sinGrupos(estructura);
+    if (/\balumnos\b/.test(exterior) && /\bmaterias\b/.test(exterior)) return false;
+    if (!(/\bhaving\s+count\s*\([^)]*\)\s*>\s*2\b/.test(grupoAlumnos) ||
+          /\bwhere\s+(?:count\s*\([^)]*\)|[\w.]+)\s*>\s*2\b/.test(exterior))) return false;
+
+    var aliasConteo = [];
+    var aliasEncontrados = grupoAlumnos.match(/\bcount\s*\([^)]*\)\s+(?:as\s+)?[a-z_]\w*/g) || [];
+    aliasEncontrados.forEach(function (texto) {
+        var nombre = texto.match(/\b(?:as\s+)?([a-z_]\w*)$/);
+        if (nombre) aliasConteo.push(nombre[1]);
+    });
+
+    var orden = estructura.split(/\border\s+by\b/).pop();
+    if (!/\bdesc\b/.test(orden)) return false;
+    var ordenaPorAlumnos = aliasConteo.some(function (alias) {
+        return new RegExp("\\b" + alias + "\\b").test(orden);
+    }) || /\bcount\s*\(/.test(orden) || /\b2\s+desc\b/.test(orden);
+    if (!ordenaPorAlumnos) return false;
+
+    return (estructura.match(/\)\s+(?:as\s+)?[a-z_]\w*/g) || []).length >= 2;
 }
+
+var validadoresConsultas = [
+    function (sql) {
+        var e = sinCadenas(sql);
+        var desdeAlumnos = /\bfrom\s+[\w.]*alumnos\b/.test(e) && /\bjoin\s+[\w.]*carreras\b/.test(e);
+        var desdeCarreras = /\bfrom\s+[\w.]*carreras\b/.test(e) && /\bjoin\s+[\w.]*alumnos\b/.test(e);
+        return unaSentencia(sql) && /\bselect\b/.test(e) && (desdeAlumnos || desdeCarreras) && /\bon\b/.test(e) &&
+            (e.match(/\bid_carrera\b/g) || []).length >= 2 &&
+            !/\b(left|right|full)\s+(outer\s+)?join\b|\bcross\s+join\b/.test(e);
+    },
+    function (sql) {
+        var e = sinCadenas(sql);
+        var desdeAlumnos = /\bfrom\s+[\w.]*alumnos\b[\s\S]*\bleft\s+(outer\s+)?join\s+[\w.]*carreras\b/.test(e);
+        var desdeCarreras = /\bfrom\s+[\w.]*carreras\b[\s\S]*\bright\s+(outer\s+)?join\s+[\w.]*alumnos\b/.test(e);
+        return unaSentencia(sql) && /\bselect\b/.test(e) && (desdeAlumnos || desdeCarreras) && /\bon\b/.test(e);
+    },
+    function (sql) {
+        var e = sinCadenas(sql);
+        var desdeAlumnos = /\bfrom\s+[\w.]*alumnos\b[\s\S]*\bright\s+(outer\s+)?join\s+[\w.]*carreras\b/.test(e);
+        var desdeCarreras = /\bfrom\s+[\w.]*carreras\b[\s\S]*\bleft\s+(outer\s+)?join\s+[\w.]*alumnos\b/.test(e);
+        return unaSentencia(sql) && /\bselect\b/.test(e) && (desdeAlumnos || desdeCarreras) && /\bon\b/.test(e);
+    },
+    function (sql) {
+        var e = sinCadenas(sql);
+        return unaSentencia(sql) && /\bselect\b/.test(e) && /\bcount\s*\(/.test(e) &&
+            /\bgroup\s+by\b/.test(e) && /\balumnos\b/.test(e) && /\bcarreras\b/.test(e) &&
+            /\bjoin\b/.test(e) && /\bid_carrera\b/.test(e) &&
+            !/\bcount\s*\(\s*distinct\s+[\w.]*id_materia/.test(e);
+    },
+    function (sql) {
+        var e = sinCadenas(sql);
+        if (!validadoresConsultas[3](sql)) return false;
+        return /\bhaving\s+count\s*\([^)]*\)\s*(?:>\s*3\b|>=\s*4\b)/.test(e) || /\bwhere\s+[\w.]+\s*>\s*3\b/.test(e);
+    },
+    function (sql) {
+        var e = sinCadenas(sql);
+        var subconsulta = /\b(?:in|exists)\s*\(\s*select[\s\S]*\bfrom\s+[\w.]*carreras\b/.test(e);
+        var joinDirecto = /\bjoin\s+[\w.]*carreras\b/.test(e);
+        return unaSentencia(sql) && /\bfrom\s+[\w.]*alumnos\b/.test(e) &&
+            /\bid_carrera\b/.test(e) && coincideConCadenas(sql, /'s%'/) && (subconsulta || joinDirecto);
+    },
+    function (sql) {
+        return unaSentencia(sql) && /\bfrom\s+[\w.]*alumnos\b/.test(sinCadenas(sql)) &&
+            /\bwhere\s+[\w.]*nombre\s+like\b/.test(sinCadenas(sql)) && coincideConCadenas(sql, /'a%'/);
+    },
+    function (sql) {
+        var e = sinCadenas(sql);
+        var entre = /\bwhere\s+[\w.]*edad\s+between\s+20\s+and\s+25\b/.test(e) ||
+            /\bwhere\s+[\w.]*edad\s*>=\s*20\s+and\s+[\w.]*edad\s*<=\s*25\b/.test(e) ||
+            /\bwhere\s+[\w.]*edad\s*<=\s*25\s+and\s+[\w.]*edad\s*>=\s*20\b/.test(e);
+        return unaSentencia(sql) && /\bfrom\s+[\w.]*alumnos\b/.test(e) && entre;
+    },
+    function (sql) {
+        var e = sinCadenas(sql);
+        return unaSentencia(sql) && /\bselect\b/.test(e) && /\balumnos\b/.test(e) && /\bcarreras\b/.test(e) &&
+            /\bjoin\b/.test(e) && coincideConCadenas(sql, /'ingeniería en sistemas'/) &&
+            /\bwhere\b/.test(e) && /\border\s+by\s+[\w.]*nombre\b/.test(e);
+    },
+    validarEjercicio10
+];
 
 function getIntentos(index) {
     return estado.intentos[index] || 0;
@@ -147,12 +286,8 @@ function corregir(index) {
         return;
     }
 
-    var solucionNormalizada = normalizar(ejerciciosData[index].solucion);
-    var respuestaNormalizada = normalizar(respuesta);
-
-    var esCorrecta = typeof ejerciciosData[index].validar === "function"
-        ? ejerciciosData[index].validar(respuesta)
-        : respuestaNormalizada === solucionNormalizada;
+    var validador = validadoresConsultas[index];
+    var esCorrecta = typeof validador === "function" ? validador(respuesta) : false;
 
     if (esCorrecta) {
         resultado.className = "result-message result-correct";
@@ -236,6 +371,7 @@ function mostrarEjercicio(index) {
     actualizarProgreso();
     actualizarDots();
     actualizarEstadoUI(index);
+    actualizarBotonesNav();
 
     var container = document.querySelector(".exercise-container");
     if (container) {
